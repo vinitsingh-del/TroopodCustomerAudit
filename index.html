@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Troopod Customer Audit</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:   #080808;
+  --card:    #111111;
+  --border:  #1E1E1E;
+  --purple:  #9333EA;
+  --purple2: #7C3AED;
+  --purple-light: #1A0A2E;
+  --purple-glow: rgba(147,51,234,0.15);
+  --white:   #FFFFFF;
+  --muted:   #888888;
+  --faint:   #333333;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── TOP BAR ── */
+#topbar {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(8,8,8,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 56px;
+  display: flex; align-items: center; gap: 20px;
+}
+.logo { display: flex; align-items: baseline; gap: 6px; flex-shrink: 0; }
+.logo-brand { font-size: 18px; font-weight: 800; color: var(--white); letter-spacing: -0.5px; }
+.logo-sub { font-size: 13px; font-weight: 500; color: var(--purple); }
+.progress-wrap { flex: 1; display: flex; align-items: center; gap: 14px; }
+.progress-bar { flex: 1; height: 3px; background: var(--faint); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--purple2), var(--purple)); border-radius: 2px; transition: width .4s ease; }
+.progress-label { font-size: 11px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+
+/* ── LAYOUT ── */
+#app { display: flex; max-width: 1080px; margin: 0 auto; min-height: calc(100vh - 56px); }
+
+/* ── SIDEBAR ── */
+#sidebar {
+  width: 220px; flex-shrink: 0;
+  padding: 32px 0 32px 20px;
+  position: sticky; top: 56px; height: calc(100vh - 56px);
+  overflow-y: auto;
+}
+.sec-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 10px;
+  border: none; background: transparent; cursor: pointer;
+  text-align: left; width: 100%; margin-bottom: 2px;
+  border-left: 2px solid transparent;
+  transition: all .15s;
+}
+.sec-btn.active { background: var(--purple-glow); border-left-color: var(--purple); }
+.sec-icon {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; flex-shrink: 0;
+  font-family: 'Poppins', sans-serif;
+}
+.sec-icon.done { background: var(--purple); color: #fff; }
+.sec-icon.active { background: var(--purple-glow); color: var(--purple); border: 1px solid var(--purple); }
+.sec-icon.idle { background: var(--faint); color: var(--muted); }
+.sec-info { min-width: 0; }
+.sec-name { font-size: 11px; font-weight: 600; color: var(--white); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sec-name.idle { color: var(--muted); }
+.sec-count { font-size: 10px; color: var(--faint); margin-top: 1px; }
+#gen-btn {
+  width: calc(100% - 12px); margin: 20px 0 0 0;
+  background: var(--purple); color: #fff;
+  border: none; border-radius: 10px; padding: 12px 14px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: opacity .2s;
+  display: none;
+}
+#gen-btn:hover { opacity: .85; }
+#dl-full-btn {
+  width: calc(100% - 12px); margin: 8px 0 0 0;
+  background: transparent; color: var(--purple);
+  border: 1px solid var(--purple); border-radius: 10px; padding: 10px 14px;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: all .2s;
+  display: none;
+}
+#dl-full-btn:hover { background: var(--purple-glow); }
+
+/* ── MAIN ── */
+#main { flex: 1; padding: 36px 28px 100px; max-width: 680px; }
+
+.section-header { margin-bottom: 28px; }
+.sec-num { font-size: 10px; color: var(--purple); letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+.sec-title { font-size: 24px; font-weight: 800; color: var(--white); line-height: 1.2; margin-bottom: 6px; }
+.sec-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ── QUESTION CARD ── */
+.q-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 14px; padding: 20px;
+  margin-bottom: 16px;
+  transition: border-color .2s;
+}
+.q-card.answered { border-left-color: var(--purple); }
+.q-head { display: flex; gap: 10px; margin-bottom: 14px; align-items: flex-start; }
+.q-num {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: var(--faint); color: var(--muted);
+  font-size: 10px; font-weight: 700; display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  font-family: 'Poppins', sans-serif;
+}
+.q-card.answered .q-num { background: var(--purple-light); color: var(--purple); }
+.q-label { font-size: 13px; font-weight: 600; color: var(--white); line-height: 1.5; }
+.q-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* Options */
+.options { display: flex; flex-direction: column; gap: 7px; }
+.opt-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--black); cursor: pointer;
+  text-align: left; transition: all .12s; width: 100%;
+}
+.opt-btn:hover { border-color: var(--purple); background: var(--purple-glow); }
+.opt-btn.selected { border-color: var(--purple); background: var(--purple-glow); }
+.opt-dot {
+  width: 15px; height: 15px; flex-shrink: 0;
+  border: 1.5px solid var(--faint); background: transparent;
+  display: flex; align-items: center; justify-content: center;
+}
+.opt-btn.selected .opt-dot { border-color: var(--purple); background: var(--purple); }
+.opt-dot.radio { border-radius: 50%; }
+.opt-dot.checkbox { border-radius: 3px; }
+.opt-inner { width: 6px; height: 6px; background: #fff; border-radius: 50%; display: none; }
+.opt-btn.selected .opt-inner { display: block; }
+.opt-text { font-size: 12px; color: var(--muted); font-weight: 400; font-family: 'Poppins', sans-serif; line-height: 1.4; }
+.opt-btn.selected .opt-text { color: var(--white); font-weight: 500; }
+
+/* Text input */
+.q-textarea {
+  width: 100%; padding: 11px 14px;
+  background: var(--black); border: 1px solid var(--faint);
+  border-radius: 9px; color: var(--white);
+  font-size: 13px; font-family: 'Poppins', sans-serif;
+  resize: vertical; line-height: 1.6; outline: none;
+  transition: border-color .2s;
+}
+.q-textarea:focus { border-color: var(--purple); }
+.q-textarea::placeholder { color: var(--faint); }
+
+/* ── NAV BUTTONS ── */
+.nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; }
+.nav-back {
+  background: transparent; border: 1px solid var(--faint);
+  color: var(--muted); border-radius: 9px; padding: 10px 20px;
+  font-size: 12px; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 500;
+}
+.nav-back:disabled { opacity: .3; cursor: not-allowed; }
+.nav-next {
+  background: var(--white); color: var(--black);
+  border: none; border-radius: 9px; padding: 10px 24px;
+  font-size: 12px; font-weight: 700; cursor: pointer; font-family: 'Poppins', sans-serif;
+  transition: opacity .15s;
+}
+.nav-next:hover { opacity: .88; }
+.nav-generate {
+  background: var(--purple); color: #fff;
+  border: none; border-radius: 9px; padding: 10px 24px;
+  font-size: 12px; font-weight: 700; cursor: pointer; font-family: 'Poppins', sans-serif;
+  transition: opacity .15s;
+}
+.nav-generate:disabled { opacity: .35; cursor: not-allowed; }
+.nav-dl-sec {
+  background: transparent; border: 1px solid var(--purple);
+  color: var(--purple); border-radius: 9px; padding: 10px 18px;
+  font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif;
+  transition: all .15s;
+}
+.nav-dl-sec:hover { background: var(--purple-glow); }
+#err-msg { color: #f87171; font-size: 12px; margin-top: 14px; text-align: center; }
+
+/* ── REPORT VIEW ── */
+#report-view { display: none; min-height: 100vh; }
+#report-topbar {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(8,8,8,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px; height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.report-logo { display: flex; align-items: baseline; gap: 6px; }
+.rtop-actions { display: flex; gap: 10px; }
+.btn-back-edit {
+  background: transparent; border: 1px solid var(--faint); color: var(--muted);
+  border-radius: 8px; padding: 8px 16px; font-size: 12px; cursor: pointer; font-family: 'Poppins', sans-serif;
+}
+.btn-download {
+  background: var(--purple); color: #fff;
+  border: none; border-radius: 8px; padding: 8px 20px;
+  font-size: 12px; font-weight: 700; cursor: pointer; font-family: 'Poppins', sans-serif;
+  display: none;
+}
+.btn-download:hover { opacity: .85; }
+#report-body { max-width: 760px; margin: 0 auto; padding: 52px 28px 80px; }
+#report-content { font-size: 14px; line-height: 1.8; color: #ddd; }
+.r-h1 { font-size: 30px; font-weight: 800; color: var(--white); margin-bottom: 6px; line-height: 1.2; }
+.r-h2 { font-size: 18px; font-weight: 700; color: var(--purple); margin: 44px 0 14px; padding-top: 36px; border-top: 1px solid var(--border); }
+.r-h3 { font-size: 14px; font-weight: 700; color: var(--white); margin: 20px 0 8px; }
+.r-p { font-size: 14px; color: #bbb; line-height: 1.8; margin-bottom: 12px; }
+.r-li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #161616; }
+.r-li-arrow { color: var(--purple); font-weight: 700; flex-shrink: 0; margin-top: 2px; font-size: 12px; }
+.r-li-text { font-size: 13px; color: #ccc; line-height: 1.6; }
+.r-li-text strong { color: var(--white); }
+.cursor { color: var(--purple); animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.streaming-msg { text-align: center; padding: 80px 0; }
+.streaming-msg .spin { font-size: 28px; color: var(--purple); display: inline-block; animation: spin 1.2s linear infinite; }
+@keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+.streaming-msg p { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+.done-pill {
+  display: inline-block; background: var(--purple-glow); border: 1px solid var(--purple);
+  color: var(--purple); font-size: 11px; font-weight: 600; padding: 6px 14px; border-radius: 20px;
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ FORM VIEW ═══════════════════════ -->
+<div id="form-view">
+  <div id="topbar">
+    <div class="logo">
+      <span class="logo-brand">Troopod</span>
+      <span class="logo-sub">Customer Audit</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      <span class="progress-label" id="prog-label">0 / 35</span>
+    </div>
+  </div>
+
+  <div id="app">
+    <div id="sidebar">
+      <!-- injected by JS -->
+    </div>
+    <div id="main">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ REPORT VIEW ═══════════════════════ -->
+<div id="report-view">
+  <div id="report-topbar">
+    <div class="report-logo">
+      <span class="logo-brand">Troopod</span>
+      <span class="logo-sub">CRO Report</span>
+    </div>
+    <div class="rtop-actions">
+      <button class="btn-back-edit" onclick="backToForm()">← Edit Answers</button>
+      <button class="btn-download" id="dl-btn" onclick="downloadReport()">↓ Download Report</button>
+      <button class="btn-download" id="dl-full-report-btn" onclick="downloadFullPDF()" style="display:none;background:#111;border:1px solid #9333EA;color:#9333EA;">↓ Download Full PDF</button>
+    </div>
+  </div>
+  <div id="report-body">
+    <div id="report-content"></div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const SECTIONS = [
+  {
+    id:'s5', title:'What Customers Actually Say',
+    desc:'Pull from real reviews, DMs, support tickets, and return notes — not what you assume. Exact language is gold.',
+    questions:[
+      { id:'q_praise_exact', label:'What do customers most commonly praise about your product?', type:'multi',
+        opts:['Amazing quality — exceeded expectations','Packaging was beautiful / premium feel','Faster delivery than expected','Finally a brand that gets it','Looks exactly like the photos — even better','Great value for money','Super responsive customer support','Unique — can\'t find this anywhere else','Will definitely order again','Recommended to friends immediately'] },
+      { id:'q_complaint_real', label:'What is your most recurring customer complaint?', type:'multi',
+        opts:['Took too long to arrive — slow delivery','Product looked different in person vs photos','Sizing was off — too big or too small','Return / exchange process was difficult','Product arrived damaged — poor packaging','Went out of stock too quickly','Website was slow or hard to navigate','Expected better quality for the price','Shipping cost was too high','Poor communication after ordering'] },
+      { id:'q_surprise_feedback', label:'What customer feedback has genuinely surprised you?', type:'multi',
+        opts:['Customers using product in ways we didn\'t intend','A much older or younger demographic than we expected','Customers gifting it far more than self-purchasing','Product solving a problem we didn\'t know we were solving','Customers sharing unboxing content without being asked','A negative review from someone who clearly loved the product but had one issue','First-time buyers leaving our most loyal reviews','Customers comparing us to a brand we\'d never considered a competitor'] },
+      { id:'q_pre_buy_hesitation', label:'What have customers told you almost stopped them from buying?', type:'multi',
+        opts:['Couldn\'t find the return or refund policy easily','Wasn\'t sure about sizing or fit','Photos looked too edited — didn\'t look real','Wasn\'t sure if the brand was trustworthy','Not enough reviews to feel confident','Shipping time was unclear','Payment felt uncertain — no familiar gateway visible','Price felt high without enough justification','Couldn\'t get answers to a specific product question'] },
+      { id:'q_wish_knew', label:'What do customers say they wish they\'d known before buying?', type:'multi',
+        opts:['Sizing runs small or large — should have sized up / down','Product pairs better with something else they didn\'t buy','Should have ordered more than one','Delivery takes longer to certain locations','There\'s a better variant or colour they missed','Product is better in person than photos suggest','There\'s a discount or loyalty benefit for the next order','Specific care instructions they weren\'t aware of'] },
+      { id:'q_return_real', label:'What is the real reason behind most of your returns?', type:'multi',
+        opts:['Sizing issue — stated and we believe it\'s accurate','Product didn\'t match description — legitimate gap','Impulse buyer\'s remorse — they cite sizing but it\'s regret','Quality didn\'t meet expectations — genuine quality gap','Received the wrong item — fulfilment error','Damaged in transit — packaging issue','Post-sale regret — changed mind after discount ended','Returns are rare — not a significant issue for us'] },
+    ]
+  },
+  {
+    id:'s6', title:'The Buying Moment',
+    desc:'Understanding what\'s happening in your customer\'s head the moment they decide to buy — or don\'t.',
+    questions:[
+      { id:'q_trigger', label:'What typically pushes a hesitant customer over the edge to finally buy?', type:'multi',
+        opts:['A discount code or sale going live','Seeing a real photo or video of the product in use','Reading a review that addressed their exact concern','A retargeting ad after they browsed','A friend or influencer recommendation','Low stock / "only X left" notification','Free shipping threshold being met','Being able to see a size guide or fit recommendation','A WhatsApp or email nudge after cart abandonment','They just come back when ready — nothing specific triggers it'] },
+      { id:'q_objection_killer', label:'What is the single biggest objection that is blocking the most purchases?', type:'multi',
+        opts:['Uncertainty about fit or size — no confidence it\'ll work for them','Can\'t verify quality from photos alone','First-time trust barrier — don\'t know if the brand is legit','Price feels unjustified — not enough perceived value on the page','Return process feels risky or complicated','Delivery time is unclear — don\'t know when it\'ll arrive','Not enough reviews for their specific concern','Payment security feels uncertain'] },
+      { id:'q_abandon_return', label:'What typically brings an abandoned customer back to complete their purchase?', type:'multi',
+        opts:['Retargeting ad on Instagram or Facebook','Google search leading back to our site','A discount code or sale email / WhatsApp','Direct traffic — they remember us and return on their own','A friend sharing our link or recommending us','Nothing specific — it happens organically','We don\'t have clear data on this'] },
+      { id:'q_gifting', label:'What share of your purchases are gifts — and how does that change the buying decision?', type:'multi',
+        opts:['Almost never — purely self-purchase driven','Occasionally (~10–15%) — minor gift component','Frequently (~30%) — gifting is a real use case','About half — significant gift segment','Mostly gifts — our product is primarily a gifting product','Gift buyers care more about packaging than price','Gift buyers need faster / guaranteed delivery options','Gift buyers need a message or personalisation option'] },
+      { id:'q_urgency_real', label:'What genuinely creates urgency for your customer — what makes them buy NOW?', type:'multi',
+        opts:['Limited stock / "only X left" messaging','Sale or discount deadlines','Seasonal drops or limited editions','Festive season spikes are the main urgency driver','Pre-order or waitlist creates fear of missing out','Nothing works well — customers save and come back on their time','We haven\'t properly tested urgency tactics yet'] },
+    ]
+  },
+  {
+    id:'s7', title:'Customer Identity & Motivation',
+    desc:'Why customers really buy from you — beyond the product itself. This is where your CRO leverage lives.',
+    questions:[
+      { id:'q_identity', label:'What does buying from you say about your customer — what identity does it give them?', type:'multi',
+        opts:['It signals they have good taste and an eye for quality','It shows they invest in themselves / self-care','It reflects their values — sustainability, local, or ethical buying','It\'s a status signal — premium or aspirational','It\'s about belonging to a community or tribe','They want to be seen as someone who discovers brands early','It makes them feel in control of how they present themselves','It\'s purely practical — no identity attached'] },
+      { id:'q_comp_why', label:'When a customer chose a competitor over you, what do you believe caused it?', type:'multi',
+        opts:['Competitor had a lower price or active discount','Competitor offered faster or more reliable delivery','More reviews gave the competitor more credibility','More recognisable or established brand name','Better photography or product presentation','More size, colour, or variant options','Easier or more trusted return policy','Customer found the competitor via ads before finding us','Competitor had a better loyalty or rewards programme'] },
+      { id:'q_decision_maker', label:'Who is the actual decision-maker in your customer\'s purchase?', type:'multi',
+        opts:['Buying purely for themselves','Buying for themselves but influenced by a partner or friend','Buying as a gift — they\'re not the end user','Shared household decision','It varies significantly by product or price point'] },
+      { id:'q_price_belief', label:'What do customers believe about your pricing — is that belief accurate?', type:'multi',
+        opts:['They think we\'re more expensive than we are','They think we\'re cheaper / less premium than we are','Price perception is accurate — they understand our value','Price feels high without enough justification on the page','We get "why so expensive?" questions regularly','We get "how is this so cheap?" questions — quality suspicion','Premium buyers don\'t question it — value seekers do'] },
+      { id:'q_emotion', label:'What emotion does your customer feel when they receive and open your product?', type:'multi',
+        opts:['Genuine delight — packaging and product exceed expectations','Satisfied — product meets expectations, nothing more','Slight disappointment — product looks better in photos','Excited by the packaging, the product feel is secondary','Neutral — product is functional, emotion isn\'t a factor','Pleasantly surprised — better in person than expected','We don\'t know — we haven\'t gathered unboxing feedback'] },
+    ]
+  },
+  {
+    id:'s8', title:'Trust & Credibility Gaps',
+    desc:'Where your site loses the customer\'s confidence — even when the product is right.',
+    questions:[
+      { id:'q_reviews_depth', label:'How many reviews does your best-selling product have — and what is their quality like?', type:'multi',
+        opts:['0–10 reviews — very low social proof','11–30 reviews — building up','31–75 reviews — decent volume','76–150 reviews — strong','150+ reviews — highly credible','Most reviews are generic — don\'t address real objections','Most reviews are specific — cover sizing, quality, delivery well','Reviews are mostly off-site (Google, Instagram) — not on product page'] },
+      { id:'q_trust_signals', label:'What trust signals currently live on your product pages?', type:'multi',
+        opts:['Star ratings / review count visible','Photo reviews from real customers','UGC / influencer content embedded','Clear return / refund policy on PDP','Secure payment badges','Estimated delivery date shown','Brand story / About Us linked','Press mentions or awards','WhatsApp / live chat available','Size guide or fit guide present'] },
+      { id:'q_weak_trust', label:'Where is your site\'s credibility weakest — where would a skeptical first-timer lose trust?', type:'multi',
+        opts:['About Us / brand story page is thin or missing','Product photos look too edited or staged','Reviews are too generic and don\'t address real concerns','No clear return policy visible on the product page','No estimated delivery date shown on PDP','No human or founder element visible on the brand','No press, awards, or third-party validation','Mobile site feels unpolished or slow','Payment page feels unfamiliar or untrustworthy'] },
+      { id:'q_first_timer', label:'What impression does a first-time visitor get in the first 10 seconds on your homepage?', type:'multi',
+        opts:['Immediately clear who we are, what we sell, and who it\'s for','Visually strong but our unique proposition isn\'t obvious','Too many messages competing — confusing for a new visitor','Looks like many other brands in our category','No clear reason to trust us over a competitor immediately','Feels premium and credible from the first scroll','Unclear who the brand is for — too broad','Discount or sale is front and centre — may train price sensitivity'] },
+      { id:'q_social_proof_gap', label:'What social proof are you MISSING that your customer type would respond to?', type:'multi',
+        opts:['Video testimonials of real customers using the product','Before / after results (for health, beauty, or fitness products)','Reviews from specific demographics we serve','Celebrity or recognisable influencer validation','Press coverage or media features','User-generated content — real photos from real buyers','High review volume on product pages (not just Google)','Community size — social media following or engagement shown'] },
+    ]
+  },
+  {
+    id:'s9', title:'Competitive Awareness',
+    desc:'How your customer sees you in the market — and where you genuinely win or lose.',
+    questions:[
+      { id:'q_top_competitors', label:'What type of competitors do your customers actively compare you against?', type:'multi',
+        opts:['A D2C brand in the same niche with higher awareness','Large marketplace sellers (Amazon, Myntra, Nykaa)','An international brand available in India','An offline or retail brand customers also consider','Multiple smaller niche D2C competitors','A mass-market brand at a lower price point','We\'re in a category with few direct competitors','We haven\'t clearly mapped our competitor set yet'] },
+      { id:'q_comp_edge', label:'What does your brand genuinely do better than competitors — be specific?', type:'multi',
+        opts:['Superior product quality at a comparable price','More original or unique designs not found elsewhere','Faster or more reliable delivery','Stronger brand story and emotional connection','Better packaging and unboxing experience','More responsive and human customer support','Exclusive or limited drops that create demand','Better fit, size range, or customisation options','Cleaner or more transparent ingredients / materials'] },
+      { id:'q_comp_lose', label:'What do competitors do better than you that you know costs you customers?', type:'multi',
+        opts:['More reviews and stronger social proof','Higher brand awareness and trust from scale','Faster or free delivery','More polished photography and content','Better discount or loyalty programme','Wider product range and more options','Stronger influencer or celebrity association','Lower price point for comparable quality','Easier or more hassle-free returns'] },
+      { id:'q_search_terms', label:'What type of searches do customers typically use to find products like yours?', type:'multi',
+        opts:['Category + location (e.g. "kurtas India", "skincare India")','Specific product type (e.g. "oversized tee", "vitamin C serum")','Problem-based (e.g. "moisturiser for acne-prone skin")','Occasion-based (e.g. "wedding guest outfit", "gym wear")','Price-based (e.g. "affordable leather wallet")','Brand comparison (e.g. "Brand A vs Brand B")','Ingredient or material based (e.g. "100% cotton", "retinol serum")','Trend-based (e.g. "Y2K fashion", "clean beauty")'] },
+    ]
+  },
+  {
+    id:'s10', title:'Retention & Lifetime Value',
+    desc:'What you know about your repeat customer base — and what you\'re doing (or not doing) to keep them.',
+    questions:[
+      { id:'q_repeat_rate', label:'Approximate repeat purchase rate', type:'multi',
+        opts:['Below 10% — mostly one-time buyers','10–20%','20–35%','35–50%','Above 50% — strong loyal base'] },
+      { id:'q_churn_point', label:'At what point do customers typically stop buying from you — and why?', type:'multi',
+        opts:['After the 1st purchase — most are one-time buyers','After the 2nd purchase — biggest drop-off is here','After a bad return or delivery experience','After a long gap with no communication from us','After a price increase or a loved product going out of stock','Seasonally — they buy once a year and that\'s normal for us','We don\'t have clear visibility into churn patterns yet'] },
+      { id:'q_ltv_insight', label:'Who is your highest lifetime-value customer — describe their profile?', type:'multi',
+        opts:['Women 25–35 who buy for self-care or lifestyle','Men 28–40 buying for functionality or performance','Gift buyers who return for birthdays, anniversaries, and occasions','Early adopters who buy every new drop or launch','Referrers — they don\'t buy often but bring new customers','Social-media-following customers who buy when we post','Bargain hunters who only buy during sales','We haven\'t segmented our customer base by lifetime value yet'] },
+      { id:'q_winback', label:'Have you successfully won back lapsed customers — what worked?', type:'multi',
+        opts:['Personalised WhatsApp message — human, not automated','Targeted email with a specific offer or product','Retargeting ad showing a new product they hadn\'t seen','New product launch announcement','Restock notification for something they\'d viewed before','Nothing has worked yet — no active winback effort','We don\'t have a winback flow in place','We don\'t track or identify lapsed customers systematically'] },
+      { id:'q_post_purchase', label:'What post-purchase communication do you currently send?', type:'multi',
+        opts:['Order confirmation email','Shipping / tracking update','Review request email (automated)','Personalised "you might also like" email','WhatsApp follow-up','Post-purchase care / how-to guide','Exclusive early access to new drops','Loyalty points / reward nudge','Nothing beyond basic transactional emails'] },
+      { id:'q_cro_priority', label:'If you could fix ONE thing about your customer experience in 30 days, what would it be?', type:'multi',
+        opts:['Improve product page — better photos, copy, or reviews','Fix checkout friction — fewer steps, faster UX','Add missing trust signals — returns clarity, delivery dates','Launch a proper abandoned cart recovery sequence','Fix the mobile experience — it\'s clearly underperforming','Improve post-purchase communication to drive repeat purchases','Build out social proof — get more on-site reviews','Clarify brand positioning — who we\'re for and why us','Fix site speed — losing mobile customers to slow load'] },
+    ]
+  },
+  {
+    id:'s11', title:'Design & Customer Mind',
+    desc:'Understanding your customer\'s design preferences, purchase triggers, and decision-making patterns to build the right product and site experience.',
+    questions:[
+      { id:'q_d_q2', label:'What best describes your customer?', type:'multi',
+        opts:['A. Student','B. First job / early career professional','C. Working professional','D. Founder / entrepreneur','E. Homemaker','F. Bride-to-be','G. Parent buying for daughter / family','H. Gift buyer','I. Other'] },
+      { id:'q_d_q4', label:'What is your customer\'s monthly personal spending comfort for jewellery / fashion accessories?', type:'multi',
+        opts:['A. Below ₹5,000','B. ₹5,000–₹10,000','C. ₹10,000–₹25,000','D. ₹25,000–₹50,000','E. ₹50,000+'] },
+      { id:'q_d_q5', label:'What is the main reason customers are looking for jewellery today?', type:'multi',
+        opts:['A. For daily wear','B. For office wear','C. For party / going out','D. For a festival','E. For gifting','F. For wedding / engagement','G. For self-reward','H. Just browsing','I. Investment / gold value','J. Replacement or upgrade of existing jewellery'] },
+      { id:'q_d_q6', label:'Are your customers buying for themselves or someone else?', type:'multi',
+        opts:['A. Myself','B. Partner','C. Mother','D. Sister','E. Friend','F. Daughter','G. Bride / wedding use','H. Corporate gifting','I. Not decided'] },
+      { id:'q_d_q7', label:'What emotion is driving this purchase?', type:'multi',
+        opts:['A. I want to feel beautiful','B. I want to reward myself','C. I want something subtle for everyday use','D. I want something premium but not too heavy','E. I want to gift something meaningful','F. I want to celebrate an achievement','G. I want to look stylish at work','H. I want something traditional but modern','I. I want to make a smart value purchase'] },
+      { id:'q_d_q8', label:'Which jewellery style do your customers usually prefer?', type:'multi',
+        opts:['A. Minimal and delicate','B. Bold and statement','C. Modern and trendy','D. Traditional','E. Indo-western','F. Office-friendly','G. Luxury / premium','H. Cute / playful','I. Classic and timeless'] },
+      { id:'q_d_q10', label:'Which metal / design type do your customers prefer?', type:'multi',
+        opts:['A. Yellow gold','B. Rose gold','C. White gold','D. Diamond jewellery','E. Silver jewellery','F. Gemstone jewellery','G. Pearl jewellery','H. Platinum','I. Not sure — they decide by design'] },
+      { id:'q_d_q11', label:'Which design mood attracts your customers most?', type:'multi',
+        opts:['A. Very subtle','B. Feminine and elegant','C. Trendy and Instagrammable','D. Premium and luxurious','E. Festive and bright','F. Workwear and polished','G. Youthful and playful','H. Bold and expressive'] },
+      { id:'q_d_q12', label:'Where do your customers imagine wearing this jewellery most often?', type:'multi',
+        opts:['A. Office','B. College','C. Daily casual outings','D. Parties','E. Weddings','F. Festivals','G. Date nights','H. Travel','I. Family functions','J. Video calls / work meetings'] },
+      { id:'q_d_q13', label:'How frequently do your customers wear jewellery?', type:'multi',
+        opts:['A. Every day','B. 3–4 times a week','C. Only for office','D. Only for occasions','E. Rarely','F. I buy more than I wear'] },
+      { id:'q_d_q14', label:'What is most important for your customer\'s use case?', type:'multi',
+        opts:['A. Lightweight and comfortable','B. Looks premium','C. Goes with many outfits','D. Can be worn daily','E. Unique design','F. Brand trust','G. Price / value','H. Easy exchange / return','I. Fast delivery'] },
+      { id:'q_d_q16', label:'When customers see jewellery online, what makes the price feel justified?', type:'multi',
+        opts:['A. Tanishq / Tata brand trust','B. Diamond / gold certification','C. Design uniqueness','D. Weight and karat information','E. Customer reviews','F. Product images / videos','G. Store availability','H. Return / exchange policy','I. Offers / discounts','J. Occasion value / emotional value'] },
+      { id:'q_d_q17', label:'What makes your customer hesitate when the price is high?', type:'multi',
+        opts:['A. Not sure if it will look good on them','B. Don\'t understand gold / diamond value','C. Worried about size / fit','D. Want to see it in store first','E. Need family approval','F. Compare with other brands','G. Delivery / return concern','H. Wait for offers','I. Not sure whether it is daily-wear friendly'] },
+      { id:'q_d_q19', label:'What would make your customers more comfortable buying jewellery online?', type:'multi',
+        opts:['A. Better product videos','B. Model wearing images','C. Virtual try-on','D. Detailed size guide','E. Clear gold / diamond certification','F. Easy return / exchange','G. Store pickup option','H. Real customer reviews','I. Price breakup','J. WhatsApp / store expert support'] },
+      { id:'q_d_q22', label:'What kind of content helps your customers decide?', type:'multi',
+        opts:['A. Product images only','B. Product videos','C. Model wearing the jewellery','D. Styling ideas with outfits','E. Occasion-based recommendations','F. Customer reviews','G. Price / weight / certification details','H. Comparison with similar products','I. Influencer / celebrity looks','J. Gift guides'] },
+      { id:'q_d_q23', label:'Which frontend sections would be most useful to your customers?', type:'multi',
+        opts:['A. Shop by occasion','B. Shop by budget','C. Shop by style','D. Shop by metal','E. Shop by outfit','F. Shop by gifting relationship','G. Bestsellers','H. New arrivals','I. Lightweight daily wear','J. Celebrity / influencer picks'] },
+      { id:'q_d_q26', label:'What kind of review would influence your customer most?', type:'multi',
+        opts:['A. Star rating','B. Customer photo','C. Review by age group / style type','D. Review mentioning daily comfort','E. Review mentioning gifting experience','F. Review mentioning delivery / packaging','G. Review mentioning quality / certification','H. Video review'] },
+      { id:'q_d_q30', label:'When buying jewellery for themselves, what matters most to your customer?', type:'multi',
+        opts:['A. It should match my personality','B. It should be wearable daily','C. It should look premium','D. It should be trendy','E. It should be subtle','F. It should make me feel confident','G. It should work with office outfits','H. It should feel like a reward','I. It should be value-for-money'] },
+      { id:'q_d_q32', label:'How confident are your customers in understanding jewellery details?', type:'multi',
+        opts:['A. Very confident','B. Somewhat confident','C. Understand basic things','D. Get confused by karat, weight, diamond quality','E. Rely on brand trust','F. Ask someone before buying'] },
+      { id:'q_d_q33', label:'Which product detail does your customer check first?', type:'multi',
+        opts:['A. Design / photo','B. Price','C. Metal type','D. Diamond details','E. Weight','F. Karatage','G. Size','H. Delivery date','I. Reviews','J. Offers'] },
+      { id:'q_d_q38', label:'What makes your customer move from browsing to serious consideration?', type:'multi',
+        opts:['A. I find a design that feels like me','B. It fits my budget','C. It has good reviews','D. It is from a trusted brand','E. It is available nearby / in store','F. It has clear product details','G. It looks good on a model','H. It has an offer','I. It is suitable for my occasion'] },
+      { id:'q_d_q40', label:'What CTA would your customer prefer at the decision stage?', type:'multi',
+        opts:['A. Buy Now','B. Add to Bag','C. Add to Wishlist','D. Check Store Availability','E. Try Virtually','F. Talk to Expert','G. Share with Family','H. Book Store Visit','I. Compare Similar Designs'] },
+      { id:'q_d_q43', label:'After buying jewellery, what matters most to your customer?', type:'multi',
+        opts:['A. Packaging experience','B. Delivery safety','C. Product matching photos','D. Certificate / warranty clarity','E. Easy exchange','F. Care instructions','G. Styling tips','H. Occasion reminder','I. Loyalty / reward points'] },
+    ]
+  }
+];
+
+const TOTAL_Q = SECTIONS.reduce((a,s)=>a+s.questions.length,0);
+
+// ── Move "Design & Customer Mind" to Section 1 ──
+SECTIONS.unshift(SECTIONS.pop());
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let answers = {};
+let activeSection = 0;
+let fullReport = '';
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function isAns(q) {
+  const v = answers[q.id];
+  if (!v) return false;
+  if (typeof v === 'string') return v.trim().length > 0;
+  if (Array.isArray(v)) return v.length > 0;
+  return false;
+}
+function secDone(s) { return s.questions.filter(q=>isAns(q)).length; }
+function totalDone() { return SECTIONS.reduce((a,s)=>a+secDone(s),0); }
+
+// ─── RENDER SIDEBAR ──────────────────────────────────────────────────────────
+function renderSidebar() {
+  const done = totalDone();
+  const sb = document.getElementById('sidebar');
+  let html = '';
+  SECTIONS.forEach((s,i) => {
+    const cnt = secDone(s);
+    const isAct = i === activeSection;
+    const isDone = cnt === s.questions.length;
+    const iconCls = isDone ? 'done' : isAct ? 'active' : 'idle';
+    const nameCls = isAct ? '' : 'idle';
+    html += `<button class="sec-btn${isAct?' active':''}" onclick="goSection(${i})">
+      <div class="sec-icon ${iconCls}">${isDone ? '✓' : i+1}</div>
+      <div class="sec-info">
+        <div class="sec-name ${nameCls}">${s.title}</div>
+        <div class="sec-count">${cnt}/${s.questions.length}</div>
+      </div>
+    </button>`;
+  });
+  const showGen = done >= Math.floor(TOTAL_Q * 0.6);
+  html += `<button id="gen-btn" onclick="generateReport()" style="display:${showGen?'block':'none'}">Generate CRO Report ✦</button>`;
+  html += `<button id="dl-full-btn" onclick="downloadFullPDF()" style="display:${showGen?'block':'none'}">↓ Download Full PDF</button>`;
+  sb.innerHTML = html;
+}
+
+// ─── RENDER SECTION ──────────────────────────────────────────────────────────
+function renderSection() {
+  const s = SECTIONS[activeSection];
+  const main = document.getElementById('main');
+  let html = `<div class="section-header">
+    <div class="sec-num">Section ${activeSection+1} of ${SECTIONS.length}</div>
+    <div class="sec-title">${s.title}</div>
+    <div class="sec-desc">${s.desc}</div>
+  </div>`;
+
+  s.questions.forEach((q,qi) => {
+    const ans = answers[q.id];
+    const done = isAns(q);
+    html += `<div class="q-card${done?' answered':''}" id="card_${q.id}">
+      <div class="q-head">
+        <div class="q-num">${qi+1}</div>
+        <div>
+          <div class="q-label">${q.label}</div>
+          ${q.type==='multi'?'<div class="q-sub">Select all that apply</div>':''}
+        </div>
+      </div>`;
+
+    if (q.type === 'text') {
+      html += `<textarea class="q-textarea" rows="3" placeholder="${q.placeholder||''}" 
+        oninput="setText('${q.id}',this.value)">${ans||''}</textarea>`;
+    } else {
+      html += `<div class="options">`;
+      q.opts.forEach(opt => {
+        const sel = q.type==='single' ? ans===opt : (ans||[]).includes(opt);
+        const shape = q.type==='single' ? 'radio' : 'checkbox';
+        html += `<button class="opt-btn${sel?' selected':''}" onclick="pick('${q.id}','${opt.replace(/'/g,"\\'")}','${q.type}')">
+          <div class="opt-dot ${shape}"><div class="opt-inner"></div></div>
+          <span class="opt-text">${opt}</span>
+        </button>`;
+      });
+      html += `</div>`;
+    }
+    html += `</div>`;
+  });
+
+  // nav row
+  const isLast = activeSection === SECTIONS.length - 1;
+  const enoughAns = totalDone() >= Math.floor(TOTAL_Q * 0.6);
+  const secAnswered = secDone(s) > 0;
+  const showSecDl = secAnswered && activeSection === 0; // only section 1 gets per-section download in nav
+  html += `<div class="nav-row">
+    <button class="nav-back" onclick="navBack()" ${activeSection===0?'disabled':''}>← Back</button>
+    <div style="display:flex;gap:10px;align-items:center;">
+      ${showSecDl ? `<button class="nav-dl-sec" onclick="downloadSectionPDF(${activeSection})">↓ Download Section PDF</button>` : ''}
+      ${isLast
+        ? `<button class="nav-generate" onclick="generateReport()" ${!enoughAns?'disabled':''}>Generate CRO Report ✦</button>`
+        : `<button class="nav-next" onclick="navNext()">Next →</button>`
+      }
+    </div>
+  </div>
+  <div id="err-msg"></div>`;
+
+  main.innerHTML = html;
+  updateProgress();
+}
+
+// ─── INTERACTIONS ─────────────────────────────────────────────────────────────
+function pick(id, val, type) {
+  if (type === 'single') {
+    answers[id] = val;
+  } else {
+    const cur = answers[id] || [];
+    answers[id] = cur.includes(val) ? cur.filter(x=>x!==val) : [...cur, val];
+  }
+  renderSection();
+  renderSidebar();
+}
+function setText(id, val) {
+  answers[id] = val;
+  const card = document.getElementById('card_'+id);
+  if (card) card.classList.toggle('answered', val.trim().length > 0);
+  updateProgress();
+  renderSidebar();
+}
+function goSection(i) { activeSection = i; renderSection(); renderSidebar(); window.scrollTo(0,56); }
+function navNext() { if (activeSection < SECTIONS.length-1) goSection(activeSection+1); }
+function navBack() { if (activeSection > 0) goSection(activeSection-1); }
+function updateProgress() {
+  const done = totalDone();
+  const pct = Math.round((done/TOTAL_Q)*100);
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-label').textContent = done+' / '+TOTAL_Q;
+}
+
+// ─── BUILD PROMPT ────────────────────────────────────────────────────────────
+function buildPrompt() {
+  const brand = answers['q_brand'] || 'the brand';
+  let lines = [];
+  SECTIONS.forEach((s, si) => {
+    if (si === 0) return; // Section 1 (Design & Customer Mind) excluded from main report
+    lines.push(`\n## ${s.title}`);
+    s.questions.forEach(q => {
+      const v = answers[q.id];
+      if (!v) return;
+      lines.push(`- ${q.label}: ${Array.isArray(v)?v.join(', '):v}`);
+    });
+  });
+  return `You are a senior Conversion Rate Optimisation (CRO) specialist with deep expertise in ecommerce UI/UX and customer psychology. You are known for being ruthlessly specific — you never give generic advice.
+
+A brand called "${brand}" has completed a deep customer audit. Here are their answers — many are in their own words, verbatim:
+${lines.join('\n')}
+
+Generate a highly specific, deeply personalised CRO report. Every single insight must trace directly back to something they told you. If you find yourself writing generic ecommerce advice, stop and make it specific to their answers.
+
+Structure the report exactly as follows:
+
+# CRO Customer Intelligence Report — ${brand}
+
+## 1. Customer Portrait
+A precise 4–5 sentence profile of this brand's real customer — their identity, emotional drivers, decision-making style, and what buying from this brand says about them. Use their exact language where they provided it.
+
+## 2. Voice of Customer: What They're Really Telling You
+Analyse the specific language and feedback they shared. What patterns emerge? What are customers saying between the lines? What does the gap between their praise and complaints reveal about unmet expectations?
+
+## 3. Funnel Diagnosis
+Where exactly is this brand losing customers and why — based on their specific drop-off points, abandonment rate, and the objections they named. Be surgical.
+
+## 4. The Objection That's Costing Them The Most
+Based on the single biggest hesitation and objection-killer they identified — explain exactly why this objection exists, how it shows up in their funnel, and 3 specific ways to neutralise it on-site.
+
+## 5. Trust Gap Analysis
+Based on their trust signal audit and what they identified as missing — what specific credibility gap is causing first-time visitors to leave? What would fix it in under 2 weeks?
+
+## 6. Competitive Blind Spots
+Based on where they lose to competitors — what are they underestimating, and what is the one competitive advantage they have that they're probably not using hard enough in their copy and positioning?
+
+## 7. Homepage & PDP Recommendations (3 each)
+Tied directly to their discovery channels, the customer identity they described, and the buying moment triggers they mentioned.
+
+## 8. Retention Leverage Points
+Based on their repeat rate, churn point, and LTV customer description — the 2–3 highest-leverage post-purchase moves they're not making yet.
+
+## 9. The 30-Day Roadmap
+Week 1, Week 2, Week 3, Week 4 — four specific actions in priority order, based on everything they shared. No vague goals — each action must be executable by a single person in a single week.
+
+## 10. This Week's Single Most Important Action
+The one thing. With a clear reason why it's #1 given their specific situation.
+
+Be direct, specific, and ruthless. No filler. Every sentence must be actionable and traceable to their audit answers.`;
+}
+
+// ─── DOWNLOAD SECTION PDF ─────────────────────────────────────────────────────
+async function downloadSectionPDF(sectionIdx) {
+  const s = SECTIONS[sectionIdx];
+  const today = new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  const secNum = sectionIdx + 1;
+
+  // Build answered rows HTML
+  let rows = '';
+  let answerLines = [];
+  s.questions.forEach((q, qi) => {
+    const v = answers[q.id];
+    const selected = Array.isArray(v) ? v : (v ? [v] : []);
+    if (!selected.length) return;
+    answerLines.push(`${q.label}: ${selected.join(', ')}`);
+    const optionsHtml = q.opts
+      ? q.opts.map(opt => {
+          const checked = selected.includes(opt);
+          return `<div class="opt-row${checked?' checked':''}">
+            <span class="opt-box">${checked ? '✓' : ''}</span>
+            <span class="opt-label">${opt}</span>
+          </div>`;
+        }).join('')
+      : `<p class="ans-text">${selected.join(', ')}</p>`;
+    rows += `<div class="q-block">
+      <div class="q-num">Q${qi+1}</div>
+      <div class="q-text">${q.label}</div>
+      <div class="opts-wrap">${optionsHtml}</div>
+    </div>`;
+  });
+
+  // Show a loading popup while Claude generates the brief report
+  const loadingWin = window.open('', '_blank');
+  loadingWin.document.write(`<!DOCTYPE html><html><head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet"/>
+    <style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Poppins',sans-serif;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:20px}
+    .spin{font-size:32px;animation:spin 1.2s linear infinite}@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    p{color:#888;font-size:14px}</style></head>
+    <body><div class="spin">◌</div><p>Generating your section report…</p></body></html>`);
+
+  // Build prompt for section-specific brief report
+  const prompt = `You are a senior CRO and brand strategist. A brand has filled out the "${s.title}" section of a customer audit.
+
+Here are their answers:
+${answerLines.join('\n')}
+
+Write a brief, sharp section report (250–350 words). Structure it as:
+
+## Section Insight: ${s.title}
+
+### What This Tells Us
+2–3 sentences reading between the lines of their answers — what does this reveal about their customer or business situation that they may not have explicitly stated?
+
+### Key Patterns
+3 bullet points identifying the most significant signals from their answers.
+
+### Immediate Actions
+3 concrete, specific actions they should take based on what they've shared in this section. No generic advice — every action must tie directly to their actual answers.
+
+### Watch Out For
+1–2 risks or blind spots this section's answers suggest they should be aware of.
+
+Be direct, specific, and ruthless. No filler.`;
+
+  let reportText = '';
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{role:'user', content: prompt}]
+      })
+    });
+    const data = await res.json();
+    reportText = (data.content||[]).map(b=>b.text||'').join('');
+  } catch(e) {
+    reportText = ''; // silently skip report on error
+  }
+
+  // Convert markdown report to HTML
+  function mdToHtml(text) {
+    return text.split('\n').map(line => {
+      if (line.startsWith('## ')) return `<h2>${line.slice(3)}</h2>`;
+      if (line.startsWith('### ')) return `<h3>${line.slice(4)}</h3>`;
+      if (line.match(/^[-•*] /)) return `<li>${line.slice(2).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</li>`;
+      if (line.trim()) return `<p>${line.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</p>`;
+      return '<div style="height:6px"></div>';
+    }).join('');
+  }
+
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/>
+<title>Troopod — Section ${secNum}: ${s.title}</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:#fff;color:#1a1a1a;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{max-width:760px;margin:0 auto;padding:52px 44px 72px}
+.cover{border-bottom:3px solid #9333EA;padding-bottom:28px;margin-bottom:40px}
+.tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#9333EA;font-weight:700;margin-bottom:10px}
+.sec-num{font-size:12px;color:#aaa;font-weight:500;margin-bottom:6px}
+h1{font-size:30px;font-weight:800;color:#0a0a0a;line-height:1.2;margin-bottom:6px}
+.desc{font-size:13px;color:#888;margin-top:8px;line-height:1.6}
+.meta{font-size:11px;color:#bbb;margin-top:14px}
+/* Report styles */
+.report-wrap{background:#faf7ff;border-left:4px solid #9333EA;border-radius:0 12px 12px 0;padding:28px 32px;margin-bottom:40px}
+.report-wrap h2{font-size:18px;font-weight:800;color:#9333EA;margin-bottom:16px}
+.report-wrap h3{font-size:13px;font-weight:700;color:#111;margin:18px 0 8px;text-transform:uppercase;letter-spacing:1px}
+.report-wrap p{font-size:13px;color:#444;margin-bottom:10px;line-height:1.7}
+.report-wrap li{font-size:13px;color:#444;padding:5px 0 5px 16px;position:relative;line-height:1.6}
+.report-wrap li::before{content:'→';position:absolute;left:0;color:#9333EA;font-weight:700}
+.report-wrap strong{color:#111;font-weight:700}
+/* Divider */
+.section-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#9333EA;font-weight:700;margin:36px 0 20px;padding-top:36px;border-top:1px solid #eee}
+/* Question rows */
+.q-block{margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid #f0f0f0}
+.q-block:last-child{border-bottom:none}
+.q-num{font-size:10px;font-weight:700;color:#9333EA;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.q-text{font-size:14px;font-weight:600;color:#111;margin-bottom:10px;line-height:1.5}
+.opts-wrap{display:flex;flex-direction:column;gap:4px}
+.opt-row{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:7px;border:1px solid #eee;font-size:12px;color:#999}
+.opt-row.checked{background:#f5eeff;border-color:#9333EA;color:#1a1a1a;font-weight:500}
+.opt-box{width:16px;height:16px;border-radius:3px;border:1.5px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0}
+.opt-row.checked .opt-box{background:#9333EA;border-color:#9333EA;color:#fff}
+.ans-text{font-size:13px;color:#333;padding:10px 14px;background:#f9f9f9;border-radius:7px}
+.footer{margin-top:48px;padding-top:16px;border-top:1px solid #eee;font-size:11px;color:#bbb;text-align:center}
+@media print{body{background:#fff}.page{padding:32px 36px}}
+</style></head><body>
+<div class="page">
+  <div class="cover">
+    <div class="tag">Troopod Customer Audit</div>
+    <div class="sec-num">Section ${secNum} of ${SECTIONS.length}</div>
+    <h1>${s.title}</h1>
+    <div class="desc">${s.desc}</div>
+    <div class="meta">Downloaded ${today}</div>
+  </div>
+
+  ${reportText ? `<div class="report-wrap">${mdToHtml(reportText)}</div><div class="section-label">Your Answers — Section ${secNum}</div>` : `<div class="section-label">Your Answers — Section ${secNum}</div>`}
+  ${rows || '<p style="color:#aaa;font-size:14px">No answers recorded for this section yet.</p>'}
+
+  <div class="footer">Troopod Customer Audit · Section ${secNum}: ${s.title} · ${today}</div>
+</div>
+<script>window.onload=()=>window.print();<\/script>
+</body></html>`;
+
+  loadingWin.document.open();
+  loadingWin.document.write(html);
+  loadingWin.document.close();
+}
+
+// ─── DOWNLOAD FULL PDF ────────────────────────────────────────────────────────
+async function downloadFullPDF() {
+  const today = new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+
+  // Loading screen
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html><html><head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet"/>
+    <style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Poppins',sans-serif;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:20px}
+    .spin{font-size:32px;animation:spin 1.2s linear infinite}@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    p{color:#888;font-size:14px}</style></head>
+    <body><div class="spin">◌</div><p>Generating your full audit report…</p></body></html>`);
+
+  // Build full prompt (reuse existing)
+  const prompt = buildPrompt();
+
+  let reportText = '';
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ model:'claude-sonnet-4-20250514', max_tokens:2000, messages:[{role:'user',content:prompt}] })
+    });
+    const data = await res.json();
+    reportText = (data.content||[]).map(b=>b.text||'').join('');
+  } catch(e) {
+    reportText = ''; // silently skip report section on error
+  }
+
+  // Markdown → HTML
+  function mdToHtml(text) {
+    return text.split('\n').map(line => {
+      if (line.startsWith('# '))   return `<h1>${line.slice(2)}</h1>`;
+      if (line.startsWith('## '))  return `<h2>${line.slice(3)}</h2>`;
+      if (line.startsWith('### ')) return `<h3>${line.slice(4)}</h3>`;
+      if (line.match(/^[-•*] /))   return `<li>${line.slice(2).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</li>`;
+      if (line.match(/^\d+\. /))   return `<li>${line.replace(/^\d+\. /,'').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</li>`;
+      if (line.trim())             return `<p>${line.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</p>`;
+      return '<div style="height:6px"></div>';
+    }).join('');
+  }
+
+  // Build sections 2–7 answered questions HTML (skip section 0)
+  let allSectionsHtml = '';
+  SECTIONS.forEach((s, si) => {
+    if (si === 0) return; // exclude Design & Customer Mind
+    let secRows = '';
+    s.questions.forEach((q, qi) => {
+      const v = answers[q.id];
+      const selected = Array.isArray(v) ? v : (v ? [v] : []);
+      if (!selected.length) return;
+      const optionsHtml = q.opts
+        ? q.opts.map(opt => {
+            const checked = selected.includes(opt);
+            return `<div class="opt-row${checked?' checked':''}">
+              <span class="opt-box">${checked?'✓':''}</span>
+              <span class="opt-label">${opt}</span>
+            </div>`;
+          }).join('')
+        : `<p class="ans-text">${selected.join(', ')}</p>`;
+      secRows += `<div class="q-block">
+        <div class="q-num">Q${qi+1}</div>
+        <div class="q-text">${q.label}</div>
+        <div class="opts-wrap">${optionsHtml}</div>
+      </div>`;
+    });
+    if (!secRows) return;
+    allSectionsHtml += `<div class="sec-block">
+      <div class="sec-label">Section ${si+1} — ${s.title}</div>
+      <div class="sec-desc-text">${s.desc}</div>
+      ${secRows}
+    </div>`;
+  });
+
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/>
+<title>Troopod — Full Customer Audit Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:#fff;color:#1a1a1a;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{max-width:760px;margin:0 auto;padding:52px 44px 72px}
+/* Cover */
+.cover{border-bottom:3px solid #9333EA;padding-bottom:36px;margin-bottom:48px}
+.tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#9333EA;font-weight:700;margin-bottom:12px}
+h1.main{font-size:34px;font-weight:800;color:#0a0a0a;line-height:1.2;margin-bottom:8px}
+.meta{font-size:11px;color:#bbb;margin-top:12px}
+/* AI Report */
+.report-wrap{margin-bottom:52px}
+.report-wrap h1{font-size:24px;font-weight:800;color:#0a0a0a;margin-bottom:8px}
+.report-wrap h2{font-size:17px;font-weight:700;color:#9333EA;margin:40px 0 12px;padding-top:32px;border-top:1px solid #eee}
+.report-wrap h3{font-size:13px;font-weight:700;color:#111;margin:16px 0 6px}
+.report-wrap p{font-size:13px;color:#444;margin-bottom:10px;line-height:1.75}
+.report-wrap li{font-size:13px;color:#444;padding:5px 0 5px 18px;position:relative;line-height:1.6;border-bottom:1px solid #f5f5f5}
+.report-wrap li::before{content:'→';position:absolute;left:0;color:#9333EA;font-weight:700}
+.report-wrap strong{color:#111;font-weight:700}
+/* Divider */
+.answers-divider{text-align:center;margin:52px 0 40px;position:relative}
+.answers-divider::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:#eee}
+.answers-divider span{background:#fff;position:relative;padding:0 16px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#9333EA;font-weight:700}
+/* Section blocks */
+.sec-block{margin-bottom:44px;page-break-inside:avoid}
+.sec-label{font-size:15px;font-weight:800;color:#0a0a0a;margin-bottom:4px;padding-bottom:12px;border-bottom:2px solid #9333EA}
+.sec-desc-text{font-size:12px;color:#999;margin:8px 0 18px;line-height:1.5}
+/* Question rows */
+.q-block{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #f4f4f4}
+.q-block:last-child{border-bottom:none}
+.q-num{font-size:9px;font-weight:700;color:#9333EA;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.q-text{font-size:13px;font-weight:600;color:#111;margin-bottom:8px;line-height:1.5}
+.opts-wrap{display:flex;flex-direction:column;gap:3px}
+.opt-row{display:flex;align-items:center;gap:10px;padding:5px 10px;border-radius:6px;border:1px solid #eee;font-size:12px;color:#aaa}
+.opt-row.checked{background:#f5eeff;border-color:#9333EA;color:#1a1a1a;font-weight:500}
+.opt-box{width:15px;height:15px;border-radius:3px;border:1.5px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;flex-shrink:0}
+.opt-row.checked .opt-box{background:#9333EA;border-color:#9333EA;color:#fff}
+.ans-text{font-size:12px;color:#333;padding:8px 12px;background:#f9f9f9;border-radius:6px}
+.footer{margin-top:56px;padding-top:16px;border-top:1px solid #eee;font-size:11px;color:#bbb;text-align:center}
+@media print{body{background:#fff}.page{padding:36px 40px}.sec-block{page-break-inside:avoid}}
+</style></head><body>
+<div class="page">
+  <div class="cover">
+    <div class="tag">Troopod · Full Customer Audit Report</div>
+    <h1 class="main">Complete Customer Intelligence Report</h1>
+    <div class="meta">Generated ${today} · ${SECTIONS.length} Sections · ${totalDone()} Questions Answered</div>
+  </div>
+
+  ${reportText ? `<div class="report-wrap">${mdToHtml(reportText)}</div><div class="answers-divider"><span>Full Audit Responses</span></div>` : ''}
+
+  ${allSectionsHtml || '<p style="color:#aaa">No answers recorded yet.</p>'}
+
+  <div class="footer">Troopod Customer Audit · Full Report · ${today}</div>
+</div>
+<script>window.onload=()=>window.print();<\/script>
+</body></html>`;
+
+  win.document.open();
+  win.document.write(html);
+  win.document.close();
+}
+
+// ─── GENERATE REPORT ────────────────────────────────────────────────────────
+async function generateReport() {
+  document.getElementById('form-view').style.display = 'none';
+  document.getElementById('report-view').style.display = 'block';
+  document.getElementById('report-content').innerHTML = `<div class="streaming-msg"><div class="spin">◌</div><p>Analysing your customer data…</p></div>`;
+  fullReport = '';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:2000,
+        stream:true,
+        messages:[{role:'user', content:buildPrompt()}]
+      })
+    });
+    if (!res.ok) throw new Error('API error');
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    document.getElementById('report-content').innerHTML = '';
+
+    while(true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      const lines = dec.decode(value).split('\n').filter(l=>l.startsWith('data:'));
+      for (const line of lines) {
+        const raw = line.slice(5).trim();
+        if (raw==='[DONE]') continue;
+        try {
+          const j = JSON.parse(raw);
+          if (j.type==='content_block_delta' && j.delta?.text) {
+            fullReport += j.delta.text;
+            renderReport(fullReport, true);
+          }
+        } catch{}
+      }
+    }
+    renderReport(fullReport, false);
+    document.getElementById('dl-btn').style.display = 'block';
+    document.getElementById('dl-full-report-btn').style.display = 'block';
+  } catch(e) {
+    document.getElementById('report-content').innerHTML = `<p style="color:#f87171">Failed to generate report. Please go back and try again.</p>`;
+  }
+}
+
+// ─── RENDER REPORT ────────────────────────────────────────────────────────────
+function renderReport(text, streaming) {
+  const el = document.getElementById('report-content');
+  const lines = text.split('\n');
+  let html = '';
+  lines.forEach((line, i) => {
+    const isLast = i === lines.length - 1;
+    if (line.startsWith('# ')) {
+      html += `<div class="r-h1">${esc(line.slice(2))}</div>`;
+    } else if (line.startsWith('## ')) {
+      html += `<div class="r-h2">${esc(line.slice(3))}</div>`;
+    } else if (line.startsWith('### ')) {
+      html += `<div class="r-h3">${esc(line.slice(4))}</div>`;
+    } else if (line.match(/^[-•*] /)) {
+      html += `<div class="r-li"><span class="r-li-arrow">→</span><span class="r-li-text">${fmtInline(line.slice(2))}${streaming&&isLast?'<span class="cursor">▌</span>':''}</span></div>`;
+    } else if (line.match(/^\d+\. /)) {
+      const rest = line.replace(/^\d+\. /, '');
+      html += `<div class="r-li"><span class="r-li-arrow">${line.match(/^(\d+)/)[1]}.</span><span class="r-li-text">${fmtInline(rest)}${streaming&&isLast?'<span class="cursor">▌</span>':''}</span></div>`;
+    } else if (line.trim()) {
+      html += `<p class="r-p">${fmtInline(line)}${streaming&&isLast?'<span class="cursor">▌</span>':''}</p>`;
+    } else {
+      html += `<div style="height:6px"></div>`;
+    }
+  });
+  if (!streaming) html += `<div class="done-pill">✦ Report complete — click Download Report above</div>`;
+  el.innerHTML = html;
+}
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fmtInline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'); }
+
+// ─── DOWNLOAD ─────────────────────────────────────────────────────────────────
+function downloadReport() {
+  const brand = answers['q_brand'] || 'Brand';
+  const today = new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  const lines = fullReport.split('\n');
+  let body = '';
+  lines.forEach(line => {
+    if (line.startsWith('# '))       body += `<h1>${line.slice(2)}</h1>`;
+    else if (line.startsWith('## ')) body += `<h2>${line.slice(3)}</h2>`;
+    else if (line.startsWith('### '))body += `<h3>${line.slice(4)}</h3>`;
+    else if (line.match(/^[-•*] /))  body += `<li>${fmtInline(line.slice(2))}</li>`;
+    else if (line.match(/^\d+\. /))  body += `<li>${fmtInline(line.replace(/^\d+\. /,''))}</li>`;
+    else if (line.trim())            body += `<p>${fmtInline(line)}</p>`;
+  });
+
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/>
+<title>Troopod CRO Report — ${brand}</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:#fff;color:#1a1a1a;line-height:1.75}
+.page{max-width:740px;margin:0 auto;padding:60px 40px 80px}
+.cover{border-bottom:3px solid #9333EA;padding-bottom:36px;margin-bottom:48px}
+.tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#9333EA;font-weight:700;margin-bottom:14px}
+h1{font-size:36px;font-weight:800;line-height:1.2;color:#0a0a0a;margin-bottom:10px}
+.meta{font-size:12px;color:#aaa;margin-top:12px}
+h2{font-size:20px;font-weight:700;color:#9333EA;margin:44px 0 14px;padding-top:36px;border-top:1px solid #eee}
+h3{font-size:15px;font-weight:700;color:#1a1a1a;margin:20px 0 8px}
+p{font-size:14px;color:#444;margin-bottom:12px}
+ul{list-style:none;margin-bottom:16px;padding:0}
+li{font-size:14px;color:#444;padding:8px 0 8px 20px;position:relative;border-bottom:1px solid #f5f5f5}
+li::before{content:'→';position:absolute;left:0;color:#9333EA;font-weight:700}
+strong{color:#1a1a1a;font-weight:700}
+.footer{margin-top:60px;padding-top:20px;border-top:1px solid #eee;font-size:11px;color:#bbb;text-align:center}
+@media print{body{background:#fff}.page{padding:40px}}
+</style></head><body>
+<div class="page">
+  <div class="cover">
+    <div class="tag">Troopod Customer Audit · CRO Report</div>
+    <h1>${brand}</h1>
+    <div class="meta">Generated ${today}</div>
+  </div>
+  ${body}
+  <div class="footer">Troopod Customer Audit · CRO Intelligence Report · ${today}</div>
+</div></body></html>`;
+
+  const blob = new Blob([html],{type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `Troopod-CRO-Report-${brand.replace(/\s+/g,'-')}.html`;
+  a.click(); URL.revokeObjectURL(url);
+}
+
+function backToForm() {
+  document.getElementById('report-view').style.display='none';
+  document.getElementById('form-view').style.display='block';
+  renderSection(); renderSidebar(); window.scrollTo(0,0);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderSidebar();
+renderSection();
+</script>
+</body>
+</html>
