@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRO Engine — Troopod</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060608;
+  --bg2: #0d0d12;
+  --bg3: #13131a;
+  --bg4: #1a1a24;
+  --border: #2a2a3a;
+  --border2: #3a3a50;
+  --purple: #8b5cf6;
+  --purple2: #7c3aed;
+  --purple3: #a78bfa;
+  --purple4: #c4b5fd;
+  --purple-glow: rgba(139,92,246,0.15);
+  --white: #ffffff;
+  --white2: #e5e7eb;
+  --white3: #9ca3af;
+  --white4: #6b7280;
+  --green: #10b981;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+  --blue: #3b82f6;
+  --cyan: #06b6d4;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--white2);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-brand {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--white);
+}
+.nav-brand span { color: var(--purple3); }
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  color: var(--white3);
+  background: transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+.nav-tab:hover { color: var(--white2); background: var(--bg3); border-color: var(--border); }
+.nav-tab.active { background: var(--purple-glow); color: var(--purple3); border-color: var(--purple2); }
+
+/* MAIN */
+.main { padding: 28px 32px; max-width: 1400px; margin: 0 auto; }
+
+/* SECTION HEADER */
+.section-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+.section-subtitle { font-size: 13px; color: var(--white4); font-weight: 400; }
+
+/* INFO BOX */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.info-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.info-card-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--white4); margin-bottom: 8px; font-weight: 600; }
+.info-card-value { font-size: 13px; color: var(--white2); font-weight: 500; line-height: 1.5; }
+
+/* PRINCIPLE TAGS */
+.principle-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--purple-glow);
+  border: 1px solid var(--purple2);
+  border-radius: 20px;
+  font-size: 11px;
+  color: var(--purple3);
+  font-weight: 500;
+  margin: 3px;
+}
+.do-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  background: rgba(16,185,129,0.08);
+  border: 1px solid rgba(16,185,129,0.3);
+  border-radius: 20px;
+  font-size: 11px;
+  color: #34d399;
+  font-weight: 500;
+  margin: 2px;
+}
+.dont-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.3);
+  border-radius: 20px;
+  font-size: 11px;
+  color: #f87171;
+  font-weight: 500;
+  margin: 2px;
+}
+
+/* FORM */
+.form-section { margin-bottom: 28px; }
+.form-section-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--purple3);
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--white3);
+  letter-spacing: 0.3px;
+}
+.form-label span { color: var(--white4); font-weight: 400; }
+.form-input, .form-select {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: var(--white);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+.form-input::placeholder { color: var(--white4); font-size: 12px; }
+.form-input:focus, .form-select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(139,92,246,0.15);
+}
+.form-input.auto-field {
+  background: rgba(139,92,246,0.06);
+  border-color: rgba(139,92,246,0.25);
+  color: var(--purple4);
+  cursor: default;
+}
+.form-select option { background: #1a1a2e; color: var(--white); }
+
+/* KPI CARDS */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.kpi-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--purple2);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.kpi-card.good { border-color: rgba(16,185,129,0.4); }
+.kpi-card.good::before { background: var(--green); opacity: 1; }
+.kpi-card.bad { border-color: rgba(239,68,68,0.4); }
+.kpi-card.bad::before { background: var(--red); opacity: 1; }
+.kpi-card.neutral::before { background: var(--purple2); opacity: 1; }
+.kpi-label { font-size: 10px; color: var(--white4); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 8px; }
+.kpi-value { font-size: 22px; font-weight: 800; color: var(--white); letter-spacing: -1px; margin-bottom: 4px; }
+.kpi-bench { font-size: 10px; color: var(--white4); }
+.kpi-gap { font-size: 11px; font-weight: 600; margin-top: 4px; }
+.kpi-gap.up { color: var(--green); }
+.kpi-gap.down { color: var(--red); }
+
+/* DIRECTION RESULT */
+.constraint-box {
+  background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(139,92,246,0.04));
+  border: 1.5px solid var(--purple2);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  position: relative;
+}
+.constraint-box-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--purple3); font-weight: 700; margin-bottom: 8px; }
+.constraint-box-value { font-size: 20px; font-weight: 800; color: var(--white); letter-spacing: -0.5px; }
+.constraint-box-why { font-size: 13px; color: var(--white3); margin-top: 6px; }
+
+/* TABLE */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+.data-table th {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--purple3);
+  font-weight: 700;
+}
+.data-table td {
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  color: var(--white2);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.data-table tr:hover td { background: rgba(139,92,246,0.04); }
+.data-table input[type="text"],
+.data-table input[type="number"],
+.data-table select {
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  width: 100%;
+  outline: none;
+  padding: 2px 0;
+}
+.data-table input:focus { border-bottom: 1px solid var(--purple); }
+.data-table select option { background: #1a1a2e; }
+
+/* BADGE */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.badge-failure { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.badge-enhancement { background: rgba(59,130,246,0.15); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+.badge-high { background: rgba(239,68,68,0.12); color: #fca5a5; }
+.badge-medium { background: rgba(245,158,11,0.12); color: #fcd34d; }
+.badge-low { background: rgba(16,185,129,0.12); color: #6ee7b7; }
+.badge-win { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+.badge-loss { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.badge-flat { background: rgba(156,163,175,0.15); color: #9ca3af; border: 1px solid rgba(156,163,175,0.3); }
+.badge-show { background: rgba(16,185,129,0.1); color: #34d399; }
+.badge-hide { background: rgba(107,114,128,0.1); color: var(--white4); }
+.badge-ok { background: rgba(16,185,129,0.12); color: #34d399; }
+.badge-fail { background: rgba(239,68,68,0.12); color: #f87171; }
+.badge-pass { background: rgba(16,185,129,0.12); color: #34d399; }
+
+/* ROOT CAUSE */
+.root-cause-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background: var(--bg3);
+  transition: border-color 0.2s;
+}
+.root-cause-row:hover { border-color: var(--border2); }
+.root-cause-row.primary { border-color: var(--purple2); background: var(--purple-glow); }
+.root-cause-name { font-size: 13px; font-weight: 600; color: var(--white); }
+.root-cause-desc { font-size: 11px; color: var(--white4); margin-top: 2px; }
+.score-badge {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--purple3);
+  text-align: center;
+  min-width: 36px;
+}
+
+/* SEVERITY */
+.severity-dots {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.severity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border2);
+}
+.severity-dot.active { background: var(--purple3); }
+.severity-dot.s3 .active { background: var(--red); }
+
+/* FIX CARD */
+.fix-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+.fix-card:hover { border-color: var(--border2); }
+.fix-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.fix-card-id { font-size: 10px; color: var(--purple3); font-weight: 700; letter-spacing: 0.5px; font-family: 'Poppins', monospace; }
+.fix-card-title { font-size: 13px; font-weight: 600; color: var(--white); margin-top: 2px; }
+.fix-card-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.fix-card-body { font-size: 12px; color: var(--white3); line-height: 1.6; margin-bottom: 10px; }
+.fix-solutions { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; font-size: 11px; color: var(--white3); margin-bottom: 10px; }
+.fix-solutions strong { color: var(--purple3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+.fix-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+.fix-meta-item { font-size: 10px; color: var(--white4); }
+.fix-meta-item span { color: var(--white3); font-weight: 600; }
+
+/* MEMORY TABLE */
+.memory-table { width: 100%; }
+
+/* WORKFLOW STEPS */
+.workflow { display: flex; gap: 0; margin-bottom: 24px; flex-wrap: wrap; }
+.workflow-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--white3);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex: 1;
+  min-width: 120px;
+}
+.workflow-step:first-child { border-radius: 8px 0 0 8px; }
+.workflow-step:last-child { border-radius: 0 8px 8px 0; }
+.workflow-step:hover { color: var(--white); background: var(--bg4); }
+.workflow-step.active { background: var(--purple-glow); color: var(--purple3); border-color: var(--purple2); }
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.workflow-step.active .step-num { background: var(--purple2); color: white; }
+
+/* ALERT */
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.alert-info { background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25); color: #93c5fd; }
+.alert-warn { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.25); color: #fcd34d; }
+.alert-success { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25); color: #34d399; }
+.alert-danger { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25); color: #f87171; }
+
+/* BTN */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+.btn-primary { background: var(--purple2); color: white; border-color: var(--purple2); }
+.btn-primary:hover { background: var(--purple); }
+.btn-outline { background: transparent; color: var(--purple3); border-color: var(--purple2); }
+.btn-outline:hover { background: var(--purple-glow); }
+.btn-sm { padding: 6px 12px; font-size: 11px; }
+
+/* SECTION TABS */
+.section-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.section-tab {
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  color: var(--white4);
+  background: var(--bg3);
+  transition: all 0.2s;
+}
+.section-tab:hover { color: var(--white3); border-color: var(--border2); }
+.section-tab.active { background: var(--purple-glow); color: var(--purple3); border-color: var(--purple2); }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+/* PAGE */
+.page { display: none; }
+.page.active { display: block; }
+
+/* TOGGLE */
+.toggle-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* SCORE BAR */
+.score-bar-wrap { display: flex; align-items: center; gap: 10px; }
+.score-bar-track { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 2px; background: var(--purple3); transition: width 0.6s ease; }
+.score-num { font-size: 12px; font-weight: 700; color: var(--purple3); min-width: 28px; text-align: right; }
+
+/* BENCHMARK TABLE */
+.bench-table { font-size: 11px; }
+.bench-table th { font-size: 9.5px; }
+.bench-table td { padding: 8px 12px; }
+
+/* SIGNALS FILTER */
+.signals-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Scrollable areas */
+.table-scroll { overflow-x: auto; }
+
+/* FOOTER STAT */
+.foot-stats {
+  display: flex;
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+}
+.foot-stat { font-size: 11px; color: var(--white4); }
+.foot-stat strong { color: var(--purple3); }
+
+/* EXECUTION STATUS */
+.exec-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.exec-status.todo { background: rgba(107,114,128,0.15); color: var(--white4); border: 1px solid var(--border); }
+.exec-status.inprogress { background: rgba(245,158,11,0.12); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+.exec-status.done { background: rgba(16,185,129,0.1); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+
+/* CONCLUSION BOX */
+.conclusion-box {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-top: 20px;
+}
+.conclusion-box-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--purple3); font-weight: 700; margin-bottom: 8px; }
+.conclusion-box-text { font-size: 13px; color: var(--white2); line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">CRO <span>Engine</span></div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showPage('how')">HOW TO USE</div>
+    <div class="nav-tab" onclick="showPage('inputs')">1. INPUTS</div>
+    <div class="nav-tab" onclick="showPage('direction')">2. DIRECTION</div>
+    <div class="nav-tab" onclick="showPage('source')">3. SOURCE LENS</div>
+    <div class="nav-tab" onclick="showPage('signals')">4. SIGNALS</div>
+    <div class="nav-tab" onclick="showPage('diagnosis')">5. DIAGNOSIS</div>
+    <div class="nav-tab" onclick="showPage('fixlib')">6. FIX LIBRARY</div>
+    <div class="nav-tab" onclick="showPage('fixexec')">7. FIX EXECUTION</div>
+    <div class="nav-tab" onclick="showPage('memory')">8. CRO MEMORY</div>
+    <div class="nav-tab" onclick="showPage('benchmarks')">BENCHMARKS</div>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ==================== HOW TO USE ==================== -->
+<div class="page active" id="page-how">
+  <div class="section-header">
+    <div class="section-title">How To Use — CRO Engine</div>
+    <div class="section-subtitle">Make CRO work consistent, evidence-led, and repeatable for a Shopify brand.</div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-label">Purpose</div>
+      <div class="info-card-value">Decide WHAT to fix (constraint), WHY it is broken (root cause), WHAT to change (fix), and track results. Remove opinions, scale execution across team members.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">CRO Principle</div>
+      <div class="info-card-value"><span class="principle-tag">⚡ Focus beats parallelism in CRO</span></div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">What is a CRO Cycle?</div>
+      <div class="info-card-value">One constraint + one PRIMARY root cause + focused sequence of fixes. Typical duration: 2–3 weeks. Do not start a new cycle until current cycle is closed and logged.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Data Needed</div>
+      <div class="info-card-value">Shopify + GA4 · Same date range everywhere · Last 28 days recommended · Sessions, Purchases, ATC%, Cart→Checkout%, Checkout→Purchase%</div>
+    </div>
+  </div>
+
+  <div class="info-grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="info-card">
+      <div class="info-card-label">Core Principles (Non-Negotiable)</div>
+      <div class="info-card-value" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+        <span class="dont-tag">✗ No parallel funnel work</span>
+        <span class="dont-tag">✗ No mid-cycle switching</span>
+        <span class="dont-tag">✗ No Meta/Google metrics in Inputs</span>
+        <span class="do-tag">✓ One constraint per cycle</span>
+        <span class="do-tag">✓ One PRIMARY root cause per cycle</span>
+        <span class="do-tag">✓ Follow order: Inputs→Direction→Signals→Diagnosis→Fix Library→Fix Execution→Memory</span>
+        <span class="do-tag">✓ Always log outcomes in CRO_MEMORY</span>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Step-by-Step Workflow</div>
+      <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+        <div style="font-size:12px; color:var(--white3); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--purple3); font-weight:700; min-width:20px;">1</span>INPUTS — Fill blue cells with Shopify + GA data</div>
+        <div style="font-size:12px; color:var(--white3); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--purple3); font-weight:700; min-width:20px;">2</span>DIRECTION — Engine selects ONE constraint. Do not override.</div>
+        <div style="font-size:12px; color:var(--white3); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--purple3); font-weight:700; min-width:20px;">3</span>SOURCE LENS (Optional) — Only for Pre-Cart→ATC with paid ≥30%</div>
+        <div style="font-size:12px; color:var(--white3); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--purple3); font-weight:700; min-width:20px;">4</span>SIGNALS — Answer only rows matching selected constraint</div>
+        <div style="font-size:12px; color:var(--white3); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--purple3); font-weight:700; min-width:20px;">5</span>DIAGNOSIS — Lock ONE PRIMARY root cause for the cycle</div>
+        <div style="font-size:12px; color:var(--white3); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--purple3); font-weight:700; min-width:20px;">6</span>FIX LIBRARY — Pick eligible fixes for constraint + root cause</div>
+        <div style="font-size:12px; color:var(--white3); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--purple3); font-weight:700; min-width:20px;">7</span>FIX EXECUTION — Run P0→P1→P2 sequentially, track results</div>
+        <div style="font-size:12px; color:var(--white3); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--purple3); font-weight:700; min-width:20px;">8</span>CRO MEMORY — Log learnings once results stabilize</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Tab / Step</th>
+          <th>Goal</th>
+          <th>Fill (Blue Inputs Only)</th>
+          <th>Output</th>
+          <th>Exit Criteria</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong style="color:var(--purple3)">INPUTS (Step 1)</strong></td><td>Capture clean baseline for the same date range.</td><td>Shopify metrics only (sessions, ATC, checkout-start, purchase).</td><td>Baseline KPIs used downstream.</td><td>All required inputs filled, no blanks.</td></tr>
+        <tr><td><strong style="color:var(--purple3)">DIRECTION (Step 2)</strong></td><td>Select the ONE funnel constraint that is the bottleneck.</td><td>Nothing (mostly auto).</td><td>Selected constraint for the cycle.</td><td>Constraint is locked for this cycle.</td></tr>
+        <tr><td><strong style="color:var(--purple3)">SOURCE LENS (Step 3, Optional)</strong></td><td>Decide if Pre-Cart→ATC issue is Traffic mismatch or Page execution.</td><td>Only if: constraint=Pre-Cart→ATC and paid ≥30%.</td><td>Ownership call (CRO vs Marketing).</td><td>Conclusion generated and next-step owner is clear.</td></tr>
+        <tr><td><strong style="color:var(--purple3)">SIGNALS (Step 4)</strong></td><td>Collect evidence-backed failures for the chosen constraint.</td><td>Only rows matching selected constraint (Yes/No).</td><td>Shortlist of eligible failing signals.</td><td>At least 3–8 eligible failing signals.</td></tr>
+        <tr><td><strong style="color:var(--purple3)">DIAGNOSIS (Step 5)</strong></td><td>Convert failing signals into root cause ranking.</td><td>Mostly auto.</td><td>PRIMARY root cause for the cycle.</td><td>PRIMARY root cause selected.</td></tr>
+        <tr><td><strong style="color:var(--purple3)">FIX LIBRARY (Step 6)</strong></td><td>Reference the approved fix menu for constraint + cause.</td><td>No edits during cycles.</td><td>Candidate fixes + variants + test type guidance.</td><td>Shortlist 1–3 fixes to run sequentially.</td></tr>
+        <tr><td><strong style="color:var(--purple3)">FIX EXECUTION (Step 7)</strong></td><td>Turn signals into actions and run fixes.</td><td>Blue columns: Final Solution, Effort, Test Type, Status, Result.</td><td>Execution tracker + outcomes.</td><td>Fix implemented, measured, and recorded.</td></tr>
+        <tr><td><strong style="color:var(--purple3)">CRO MEMORY (Step 8)</strong></td><td>Store learnings so next cycles get smarter.</td><td>One row per completed fix.</td><td>History of experiments and decisions.</td><td>Cycle is closed and logged.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== INPUTS ==================== -->
+<div class="page" id="page-inputs">
+  <div class="section-header">
+    <div class="section-title">INPUTS — Brand Metrics</div>
+    <div class="section-subtitle">Enter last 28 days metrics. Only editable (blue) fields should be filled. Do not estimate without sources.</div>
+  </div>
+
+  <div class="kpi-row" id="kpi-row">
+    <div class="kpi-card neutral">
+      <div class="kpi-label">Store CVR</div>
+      <div class="kpi-value" id="kpi-cvr">—</div>
+      <div class="kpi-bench">Bench: 1.4%</div>
+      <div class="kpi-gap" id="kpi-cvr-gap"></div>
+    </div>
+    <div class="kpi-card neutral">
+      <div class="kpi-label">ATC Rate</div>
+      <div class="kpi-value" id="kpi-atc">—</div>
+      <div class="kpi-bench">Bench: 4.6%</div>
+      <div class="kpi-gap" id="kpi-atc-gap"></div>
+    </div>
+    <div class="kpi-card neutral">
+      <div class="kpi-label">Cart→Checkout</div>
+      <div class="kpi-value" id="kpi-ctc">—</div>
+      <div class="kpi-bench">Bench: 52%</div>
+      <div class="kpi-gap" id="kpi-ctc-gap"></div>
+    </div>
+    <div class="kpi-card neutral">
+      <div class="kpi-label">Checkout→Purchase</div>
+      <div class="kpi-value" id="kpi-ctp">—</div>
+      <div class="kpi-bench">Bench: 30%</div>
+      <div class="kpi-gap" id="kpi-ctp-gap"></div>
+    </div>
+    <div class="kpi-card neutral">
+      <div class="kpi-label">Revenue / Visitor</div>
+      <div class="kpi-value" id="kpi-rpv">—</div>
+      <div class="kpi-bench">Auto-calculated</div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-section-title">Store Totals (Mandatory)</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Total Sessions <span>(last 28 days · Shopify)</span></label>
+        <input type="number" class="form-input" id="in-sessions" placeholder="e.g. 50000" oninput="calcAuto()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Total Purchases / Orders <span>(Shopify)</span></label>
+        <input type="number" class="form-input" id="in-orders" placeholder="e.g. 850" oninput="calcAuto()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Store CVR (Auto)</label>
+        <input type="text" class="form-input auto-field" id="auto-cvr" readonly placeholder="(auto)">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Revenue (INR) <span>(Shopify)</span></label>
+        <input type="number" class="form-input" id="in-revenue" placeholder="e.g. 595000" oninput="calcAuto()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Revenue per Visitor (Auto)</label>
+        <input type="text" class="form-input auto-field" id="auto-rpv" readonly placeholder="(auto)">
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-section-title">Funnel Step Rates (Mandatory)</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Primary ATC Surface (this cycle)</label>
+        <select class="form-select" id="in-surface" onchange="calcAuto()">
+          <option value="PDP">Product Detail Page (PDP)</option>
+          <option value="Collection">Collection / Category Page</option>
+          <option value="Homepage">Homepage</option>
+          <option value="LandingPage">Custom Landing Page</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Add-to-Cart Rate (ATC%) <span>(Primary ATC surface · Shopify)</span></label>
+        <input type="number" class="form-input" id="in-atc" placeholder="e.g. 0.045" step="0.001" oninput="calcAuto()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cart → Checkout Rate (%) <span>(Shopify)</span></label>
+        <input type="number" class="form-input" id="in-ctc" placeholder="e.g. 0.55" step="0.01" oninput="calcAuto()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Checkout → Purchase Rate (%) <span>(Shopify)</span></label>
+        <input type="number" class="form-input" id="in-ctp" placeholder="e.g. 0.32" step="0.01" oninput="calcAuto()">
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-section-title">Paid Traffic (Optional but Recommended)</div>
+    <div class="form-grid-3">
+      <div class="form-group">
+        <label class="form-label">% Sessions from Paid Traffic <span>(Shopify)</span></label>
+        <input type="number" class="form-input" id="in-paid-share" placeholder="e.g. 0.45" step="0.01" oninput="calcAuto()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Paid ATC Rate <span>(GA4)</span></label>
+        <input type="number" class="form-input" id="in-paid-atc" placeholder="e.g. 0.02" step="0.001" oninput="calcAuto()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Site ATC Rate <span>(GA4)</span></label>
+        <input type="number" class="form-input" id="in-site-atc" placeholder="e.g. 0.03" step="0.001" oninput="calcAuto()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Meta ATC Rate <span>(GA4)</span></label>
+        <input type="number" class="form-input" id="in-meta-atc" placeholder="e.g. 0.01" step="0.001">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Google ATC Rate <span>(GA4)</span></label>
+        <input type="number" class="form-input" id="in-google-atc" placeholder="e.g. 0.05" step="0.001">
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-section-title">Device Split (Optional)</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Mobile Sessions % <span>(GA4)</span></label>
+        <input type="number" class="form-input" id="in-mobile" placeholder="e.g. 0.80" step="0.01" oninput="calcAuto()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Desktop Sessions % <span>(GA4)</span></label>
+        <input type="number" class="form-input" id="in-desktop" placeholder="e.g. 0.20" step="0.01" oninput="calcAuto()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mobile CVR % <span>(GA4)</span></label>
+        <input type="number" class="form-input" id="in-mobile-cvr" placeholder="e.g. 0.012" step="0.001" oninput="calcAuto()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Desktop CVR % <span>(GA4)</span></label>
+        <input type="number" class="form-input" id="in-desk-cvr" placeholder="e.g. 0.018" step="0.001" oninput="calcAuto()">
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-section-title">Brand Metadata</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Brand Name <span>(Manual)</span></label>
+        <input type="text" class="form-input" id="in-brand" placeholder="e.g. Perfora">
+      </div>
+      <div class="form-group">
+        <label class="form-label">CRO Cycle Number <span>(Manual)</span></label>
+        <input type="number" class="form-input" id="in-cycle" placeholder="e.g. 1">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category <span>(Manual)</span></label>
+        <select class="form-select" id="in-category" onchange="calcAuto()">
+          <option value="">-- Select Category --</option>
+          <option>Beauty & Personal Care</option>
+          <option>Fashion & Apparel</option>
+          <option>Jewelry & Accessories</option>
+          <option>Electronics & Gadgets</option>
+          <option>Home & Lifestyle</option>
+          <option>Health & Wellness</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">AOV (INR) <span>(Shopify)</span></label>
+        <input type="number" class="form-input" id="in-aov" placeholder="e.g. 700" oninput="calcAuto()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">AOV Band (Auto)</label>
+        <input type="text" class="form-input auto-field" id="auto-aov-band" readonly placeholder="(auto)">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Benchmark Key (Auto)</label>
+        <input type="text" class="form-input auto-field" id="auto-bench-key" readonly placeholder="(auto)">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Owner <span>(Manual)</span></label>
+        <input type="text" class="form-input" id="in-owner" placeholder="e.g. Saakshi">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cycle Start Date</label>
+        <input type="date" class="form-input" id="in-date-start">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cycle End Date</label>
+        <input type="date" class="form-input" id="in-date-end">
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:10px; margin-top:8px;">
+    <button class="btn btn-primary" onclick="runEngine()">Run Direction Engine →</button>
+    <button class="btn btn-outline" onclick="showPage('direction')">View Direction →</button>
+  </div>
+</div>
+
+<!-- ==================== DIRECTION ENGINE ==================== -->
+<div class="page" id="page-direction">
+  <div class="section-header">
+    <div class="section-title">DIRECTION ENGINE — What Funnel Step to Focus On</div>
+    <div class="section-subtitle">Decide which part of the funnel (Constraint) is allowed to be optimized in this cycle. View Only — do not override.</div>
+  </div>
+
+  <div class="alert alert-info">⚡ Rule: Only ONE primary constraint per cycle. Chosen before looking at fixes. Accept the chosen constraint unless data is clearly wrong.</div>
+
+  <div class="constraint-box" id="constraint-result">
+    <div class="constraint-box-label">Primary CRO Focus (This Cycle)</div>
+    <div class="constraint-box-value" id="constraint-value">Enter inputs to determine constraint →</div>
+    <div class="constraint-box-why" id="constraint-why"></div>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data-table" id="direction-table">
+      <thead>
+        <tr>
+          <th>Funnel Step</th>
+          <th>Actual</th>
+          <th>Benchmark</th>
+          <th>Gap (pp)</th>
+          <th>% Below Bench</th>
+          <th>Severity (0–5)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="direction-tbody">
+        <tr><td>Store CVR</td><td id="dir-cvr-a">—</td><td>1.4%</td><td id="dir-cvr-gap">—</td><td id="dir-cvr-pct">—</td><td id="dir-cvr-sev">—</td><td id="dir-cvr-status"></td></tr>
+        <tr><td>Pre-Cart → Add to Cart</td><td id="dir-atc-a">—</td><td>4.6%</td><td id="dir-atc-gap">—</td><td id="dir-atc-pct">—</td><td id="dir-atc-sev">—</td><td id="dir-atc-status"></td></tr>
+        <tr><td>Cart → Checkout</td><td id="dir-ctc-a">—</td><td>52%</td><td id="dir-ctc-gap">—</td><td id="dir-ctc-pct">—</td><td id="dir-ctc-sev">—</td><td id="dir-ctc-status"></td></tr>
+        <tr><td>Checkout → Purchase</td><td id="dir-ctp-a">—</td><td>30%</td><td id="dir-ctp-gap">—</td><td id="dir-ctp-pct">—</td><td id="dir-ctp-sev">—</td><td id="dir-ctp-status"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-grid" style="grid-template-columns: 1fr 1fr; margin-top:16px;">
+    <div class="info-card">
+      <div class="info-card-label">Paid Traffic Impact</div>
+      <div class="info-card-value" id="dir-paid-status">—</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Best Practices vs A/B Testing</div>
+      <div class="info-card-value" id="dir-ab-status">—</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Where (Mobile vs Desktop)</div>
+      <div class="info-card-value" id="dir-device-status">—</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SOURCE LENS ==================== -->
+<div class="page" id="page-source">
+  <div class="section-header">
+    <div class="section-title">SOURCE LENS — Marketing vs CRO Ownership</div>
+    <div class="section-subtitle">Optional. Applies only to Pre-Cart → ATC when paid traffic share ≥ 30%.</div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-label">Applicability Rule</div>
+      <div class="info-card-value">Only run Source Lens if: Constraint = Pre-Cart → ATC AND Paid share ≥ 30%</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">CRO Principle</div>
+      <div class="info-card-value"><span class="principle-tag">You cannot CRO your way out of bad traffic. But you should never blame traffic for a bad page.</span></div>
+    </div>
+  </div>
+
+  <div class="table-scroll" style="margin-bottom:20px;">
+    <table class="data-table">
+      <thead><tr><th>Applicability Check</th><th>Value</th><th>Status</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Selected Constraint</td>
+          <td id="sl-constraint">—</td>
+          <td id="sl-con-status"><span class="badge badge-fail">FAIL</span></td>
+          <td>Source Lens only applies to Pre-Cart → Add to Cart</td>
+        </tr>
+        <tr>
+          <td>Paid Traffic Share</td>
+          <td id="sl-paid">—</td>
+          <td id="sl-paid-status"><span class="badge badge-pass">PASS</span></td>
+          <td>Threshold is 30%+</td>
+        </tr>
+        <tr>
+          <td>Relative Underperformance (Paid vs Site)</td>
+          <td id="sl-underperform">Not applicable</td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td>Paid should underperform site by 20%+</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="conclusion-box" id="sl-conclusion">
+    <div class="conclusion-box-title">Source Lens Applicability</div>
+    <div class="conclusion-box-text" id="sl-conclusion-text">Fill Inputs first to evaluate Source Lens applicability.</div>
+  </div>
+
+  <hr class="divider">
+  <div class="form-section-title">Meta vs Google (Only if Source Lens is Valid)</div>
+  <div class="form-grid" style="max-width:600px;">
+    <div class="form-group">
+      <label class="form-label">Platform Gap Conclusion (Auto)</label>
+      <input type="text" class="form-input auto-field" id="sl-platform-gap" readonly placeholder="(auto)">
+    </div>
+  </div>
+  <div class="conclusion-box" style="margin-top:16px;">
+    <div class="conclusion-box-title">Final Conclusion</div>
+    <div class="conclusion-box-text" id="sl-final-conclusion">CONCLUSION: Source Lens not applicable. NEXT STEPS (CRO): Treat this as an execution-led issue. Fix the page based on Direction + Diagnosis Engine. NEXT STEPS (MARKETING): No traffic changes required for this constraint.</div>
+  </div>
+</div>
+
+<!-- ==================== SIGNALS ==================== -->
+<div class="page" id="page-signals">
+  <div class="section-header">
+    <div class="section-title">SIGNALS — What is Broken</div>
+    <div class="section-subtitle">Capture evidence-backed failures for the selected constraint and surface. Evidence only — no fixes here.</div>
+  </div>
+
+  <div class="alert alert-warn">Only answer signals matching the selected constraint. Mark Yes only with evidence. Failures before Enhancements.</div>
+
+  <div class="info-grid" style="grid-template-columns: 1fr 1fr 1fr; margin-bottom:16px;">
+    <div class="info-card">
+      <div class="info-card-label">Selected Constraint</div>
+      <div class="info-card-value" id="sig-constraint">—</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Primary ATC Surface</div>
+      <div class="info-card-value" id="sig-surface">—</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Active Signals</div>
+      <div class="info-card-value" id="sig-count">—</div>
+    </div>
+  </div>
+
+  <div class="signals-controls">
+    <div class="form-group" style="flex:1; min-width:200px;">
+      <label class="form-label">Filter by Constraint</label>
+      <select class="form-select" id="sig-filter" onchange="filterSignals()">
+        <option value="all">All</option>
+        <option value="Pre-Cart → Add to Cart">Pre-Cart → Add to Cart</option>
+        <option value="Cart → Checkout">Cart → Checkout</option>
+        <option value="Checkout → Purchase">Checkout → Purchase</option>
+        <option value="All">All Funnel</option>
+      </select>
+    </div>
+    <div class="form-group" style="flex:1; min-width:150px;">
+      <label class="form-label">Type</label>
+      <select class="form-select" id="sig-type-filter" onchange="filterSignals()">
+        <option value="all">All</option>
+        <option value="Failure">Failure</option>
+        <option value="Enhancement">Enhancement</option>
+      </select>
+    </div>
+    <div class="form-group" style="flex:1; min-width:150px;">
+      <label class="form-label">Show Only Flagged</label>
+      <select class="form-select" id="sig-flagged-filter" onchange="filterSignals()">
+        <option value="all">Show All</option>
+        <option value="yes">Flagged (Yes) Only</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data-table" id="signals-table">
+      <thead>
+        <tr>
+          <th>Signal ID</th>
+          <th>Constraint</th>
+          <th>Surface</th>
+          <th>Type</th>
+          <th>Signal / Opportunity</th>
+          <th>What to Check</th>
+          <th>Root Cause</th>
+          <th>Sev</th>
+          <th>Input (Yes/No)</th>
+          <th>Score</th>
+          <th>Notes / Evidence</th>
+        </tr>
+      </thead>
+      <tbody id="signals-tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="foot-stats">
+    <div class="foot-stat">Total Signals: <strong id="sig-total">0</strong></div>
+    <div class="foot-stat">Flagged (Yes): <strong id="sig-yes-count">0</strong></div>
+    <div class="foot-stat">Failures Flagged: <strong id="sig-fail-count">0</strong></div>
+    <div class="foot-stat">Enhancements Flagged: <strong id="sig-enh-count">0</strong></div>
+  </div>
+</div>
+
+<!-- ==================== DIAGNOSIS ENGINE ==================== -->
+<div class="page" id="page-diagnosis">
+  <div class="section-header">
+    <div class="section-title">DIAGNOSIS ENGINE — WHY It's Broken</div>
+    <div class="section-subtitle">Identify the root cause behind each validated signal. Fixes target the real problem, not the symptom.</div>
+  </div>
+
+  <div class="alert alert-info">🧠 Fixing the wrong problem perfectly still produces bad results. Correct diagnosis is the highest-leverage step in CRO.</div>
+
+  <div class="info-grid" style="grid-template-columns: 1fr 1fr 1fr; margin-bottom:20px;">
+    <div class="info-card">
+      <div class="info-card-label">Selected Focus</div>
+      <div class="info-card-value" id="diag-constraint">—</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Primary ATC Surface</div>
+      <div class="info-card-value" id="diag-surface">—</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Paid Share ≥ 30%?</div>
+      <div class="info-card-value" id="diag-paid">—</div>
+    </div>
+  </div>
+
+  <div id="root-causes-list"></div>
+
+  <div class="conclusion-box" id="diag-conclusion" style="margin-top:20px;">
+    <div class="conclusion-box-title">Execution Guardrail</div>
+    <div class="conclusion-box-text" id="diag-guardrail">Fill signals first to compute root cause scores.</div>
+  </div>
+  <div class="conclusion-box" style="margin-top:12px;">
+    <div class="conclusion-box-title">Final Conclusion</div>
+    <div class="conclusion-box-text" id="diag-final">Fix PRIMARY first. Pick top 3 failing Signals mapped to it. Re-run Signals after fix.</div>
+  </div>
+</div>
+
+<!-- ==================== FIX LIBRARY ==================== -->
+<div class="page" id="page-fixlib">
+  <div class="section-header">
+    <div class="section-title">FIX LIBRARY — How to Fix (View Only)</div>
+    <div class="section-subtitle">Standardized, reusable library of fixes mapped to signals. CRO success compounds through patterns, not ideas.</div>
+  </div>
+
+  <div class="alert alert-warn">View Only. Do not create new fixes during execution. Each Fix maps to exactly one Signal type.</div>
+
+  <div class="signals-controls">
+    <div class="form-group" style="flex:1; min-width:200px;">
+      <label class="form-label">Filter by Constraint</label>
+      <select class="form-select" id="fl-constraint-filter" onchange="filterFixes()">
+        <option value="all">All</option>
+        <option value="Pre-Cart → Add to Cart">Pre-Cart → Add to Cart</option>
+        <option value="Cart → Checkout">Cart → Checkout</option>
+        <option value="Checkout → Purchase">Checkout → Purchase</option>
+        <option value="All">All Funnel</option>
+      </select>
+    </div>
+    <div class="form-group" style="flex:1; min-width:150px;">
+      <label class="form-label">Root Cause</label>
+      <select class="form-select" id="fl-cause-filter" onchange="filterFixes()">
+        <option value="all">All</option>
+        <option>Intent / Message mismatch</option>
+        <option>Clarity failure</option>
+        <option>Trust deficit</option>
+        <option>Fricion / UX (incl. performance)</option>
+        <option>Offer weakness</option>
+        <option>Discovery / Navigation failure</option>
+        <option>UNMAPPED</option>
+      </select>
+    </div>
+    <div class="form-group" style="flex:1; min-width:120px;">
+      <label class="form-label">Type</label>
+      <select class="form-select" id="fl-type-filter" onchange="filterFixes()">
+        <option value="all">All</option>
+        <option value="Failure">Failure</option>
+        <option value="Enhancement">Enhancement</option>
+      </select>
+    </div>
+    <div class="form-group" style="flex:1; min-width:120px;">
+      <label class="form-label">Effort</label>
+      <select class="form-select" id="fl-effort-filter" onchange="filterFixes()">
+        <option value="all">All</option>
+        <option value="S">S — Small</option>
+        <option value="M">M — Medium</option>
+        <option value="L">L — Large</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="fix-library-list"></div>
+
+  <div class="foot-stats">
+    <div class="foot-stat">Total Fixes: <strong id="fl-total">0</strong></div>
+    <div class="foot-stat">Showing: <strong id="fl-showing">0</strong></div>
+  </div>
+</div>
+
+<!-- ==================== FIX EXECUTION ==================== -->
+<div class="page" id="page-fixexec">
+  <div class="section-header">
+    <div class="section-title">FIX EXECUTION — Fix It</div>
+    <div class="section-subtitle">Convert validated signals into prioritized, trackable execution tasks. Only signals marked SHOW + Input=Yes can enter execution.</div>
+  </div>
+
+  <div class="alert alert-warn">Execute fixes sequentially P0 → P1 → P2. Close one fix before starting the next. Do not run multiple big fixes in parallel.</div>
+
+  <div style="margin-bottom:16px;">
+    <button class="btn btn-primary btn-sm" onclick="addExecRow()">+ Add Fix Row</button>
+    <button class="btn btn-outline btn-sm" onclick="clearExecRows()" style="margin-left:8px;">Clear All</button>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data-table" id="exec-table">
+      <thead>
+        <tr>
+          <th>Cycle ID</th>
+          <th>Fix ID</th>
+          <th>Signal</th>
+          <th>Type</th>
+          <th>Root Cause</th>
+          <th>Final Solution</th>
+          <th>Effort</th>
+          <th>Test Type</th>
+          <th>Status</th>
+          <th>Result</th>
+          <th>Winner</th>
+          <th>Comments</th>
+          <th>Next Action</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="exec-tbody">
+        <tr id="exec-empty-row"><td colspan="14" style="text-align:center; color:var(--white4); padding:30px;">No execution rows yet. Add a fix row to start.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-card" style="margin-top:16px;">
+    <div class="info-card-label">How to fill "Result" + "Winner Solution"</div>
+    <div class="info-card-value" style="font-size:12px; line-height:1.7;">
+      Fill Result only after the fix has run long enough for numbers to stabilize (enough sessions, stable traffic mix).<br>
+      <strong style="color:var(--purple3);">Result format:</strong> "+X% | Win" or "0% | Flat" or "–X% | Loss" or "Inconclusive (low traffic)"<br>
+      <strong style="color:var(--purple3);">Winner Solution:</strong> Write the final variant that won (e.g. V2). If none won, write "None".
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CRO MEMORY ==================== -->
+<div class="page" id="page-memory">
+  <div class="section-header">
+    <div class="section-title">CRO MEMORY — Institutional Learning</div>
+    <div class="section-subtitle">Permanently capture the outcome and learning of every CRO fix. Wins compound. Documented learnings improve conversion forever.</div>
+  </div>
+
+  <div class="alert alert-success">✓ One row per executed fix. Log after results stabilize. Write clear learnings: what worked, for whom, what to do next time.</div>
+
+  <div style="margin-bottom:16px;">
+    <button class="btn btn-primary btn-sm" onclick="addMemoryRow()">+ Log Completed Fix</button>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data-table" id="memory-table">
+      <thead>
+        <tr>
+          <th>Cycle ID</th>
+          <th>Fix Started</th>
+          <th>Fix Ended</th>
+          <th>Constraint</th>
+          <th>Root Cause</th>
+          <th>Fix ID</th>
+          <th>Final Solution</th>
+          <th>Test Type</th>
+          <th>Winner</th>
+          <th>Primary Metric</th>
+          <th>Baseline</th>
+          <th>Result %</th>
+          <th>Outcome</th>
+          <th>Duration (Days)</th>
+          <th>Sessions</th>
+          <th>Key Learning</th>
+          <th>Next Action</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="memory-tbody">
+        <tr id="mem-empty-row"><td colspan="18" style="text-align:center; color:var(--white4); padding:30px;">No memory entries yet. Log completed fixes here.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== BENCHMARKS ==================== -->
+<div class="page" id="page-benchmarks">
+  <div class="section-header">
+    <div class="section-title">BENCHMARKS — India Conservative Defaults</div>
+    <div class="section-subtitle">Category-specific benchmarks for Indian D2C brands on Shopify. Used to calculate gaps in Direction Engine.</div>
+  </div>
+
+  <div class="info-grid" style="margin-bottom:24px;">
+    <div class="info-card">
+      <div class="info-card-label">Store CVR Benchmark</div>
+      <div class="info-card-value" style="font-size:20px; font-weight:800; color:var(--purple3);">1.4%</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">ATC Rate Benchmark</div>
+      <div class="info-card-value" style="font-size:20px; font-weight:800; color:var(--purple3);">4.6%</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Cart → Checkout</div>
+      <div class="info-card-value" style="font-size:20px; font-weight:800; color:var(--purple3);">52%</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Checkout → Purchase</div>
+      <div class="info-card-value" style="font-size:20px; font-weight:800; color:var(--purple3);">30%</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Min Sessions for A/B Testing</div>
+      <div class="info-card-value" style="font-size:20px; font-weight:800; color:var(--purple3);">3,000</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Paid Traffic Threshold</div>
+      <div class="info-card-value" style="font-size:20px; font-weight:800; color:var(--purple3);">≥ 30%</div>
+    </div>
+  </div>
+
+  <div class="form-section-title">India Category Benchmarks (Conservative Defaults)</div>
+  <div class="table-scroll">
+    <table class="data-table bench-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>AOV Band (INR)</th>
+          <th>Store CVR</th>
+          <th>ATC%</th>
+          <th>Cart→Checkout</th>
+          <th>Checkout→Purchase</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="bench-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+// ==================== DATA ====================
+
+const BENCHMARKS_GENERIC = {
+  cvr: 0.014,
+  atc: 0.046,
+  ctc: 0.52,
+  ctp: 0.30,
+  minSessions: 3000,
+  paidThreshold: 0.30
+};
+
+const INDIA_BENCHMARKS = [
+  {category:"Beauty & Personal Care",aov:"<500",cvr:0.016,atc:0.07,ctc:0.53,ctp:0.28},
+  {category:"Beauty & Personal Care",aov:"500-2000",cvr:0.014,atc:0.055,ctc:0.50,ctp:0.24},
+  {category:"Beauty & Personal Care",aov:"2000-5000",cvr:0.012,atc:0.04,ctc:0.48,ctp:0.22},
+  {category:"Beauty & Personal Care",aov:"5000+",cvr:0.010,atc:0.035,ctc:0.46,ctp:0.20},
+  {category:"Fashion & Apparel",aov:"<500",cvr:0.014,atc:0.055,ctc:0.50,ctp:0.23},
+  {category:"Fashion & Apparel",aov:"500-2000",cvr:0.013,atc:0.045,ctc:0.48,ctp:0.22},
+  {category:"Fashion & Apparel",aov:"2000-5000",cvr:0.011,atc:0.038,ctc:0.46,ctp:0.20},
+  {category:"Fashion & Apparel",aov:"5000+",cvr:0.010,atc:0.032,ctc:0.44,ctp:0.18},
+  {category:"Jewelry & Accessories",aov:"<500",cvr:0.010,atc:0.04,ctc:0.46,ctp:0.20},
+  {category:"Jewelry & Accessories",aov:"500-2000",cvr:0.009,atc:0.032,ctc:0.44,ctp:0.18},
+  {category:"Jewelry & Accessories",aov:"2000-5000",cvr:0.0075,atc:0.028,ctc:0.42,ctp:0.16},
+  {category:"Jewelry & Accessories",aov:"5000+",cvr:0.006,atc:0.020,ctc:0.40,ctp:0.14},
+  {category:"Electronics & Gadgets",aov:"<500",cvr:0.013,atc:0.05,ctc:0.52,ctp:0.25},
+  {category:"Electronics & Gadgets",aov:"500-2000",cvr:0.012,atc:0.045,ctc:0.50,ctp:0.23},
+  {category:"Electronics & Gadgets",aov:"2000-5000",cvr:0.010,atc:0.036,ctc:0.47,ctp:0.20},
+  {category:"Electronics & Gadgets",aov:"5000+",cvr:0.009,atc:0.030,ctc:0.45,ctp:0.18},
+  {category:"Home & Lifestyle",aov:"<500",cvr:0.013,atc:0.055,ctc:0.50,ctp:0.24},
+  {category:"Home & Lifestyle",aov:"500-2000",cvr:0.012,atc:0.045,ctc:0.48,ctp:0.22},
+  {category:"Home & Lifestyle",aov:"2000-5000",cvr:0.010,atc:0.036,ctc:0.46,ctp:0.20},
+  {category:"Home & Lifestyle",aov:"5000+",cvr:0.009,atc:0.030,ctc:0.44,ctp:0.18},
+  {category:"Health & Wellness",aov:"<500",cvr:0.015,atc:0.060,ctc:0.52,ctp:0.26},
+  {category:"Health & Wellness",aov:"500-2000",cvr:0.014,atc:0.050,ctc:0.50,ctp:0.24},
+  {category:"Health & Wellness",aov:"2000-5000",cvr:0.012,atc:0.040,ctc:0.48,ctp:0.22},
+  {category:"Health & Wellness",aov:"5000+",cvr:0.010,atc:0.034,ctc:0.46,ctp:0.20},
+];
+
+const ROOT_CAUSES = [
+  {id:'intent',name:'Intent / Message mismatch',desc:'The promise users clicked (ad/search/email) is not reflected immediately on the page/step.'},
+  {id:'clarity',name:'Clarity failure',desc:'User cannot quickly understand what this is, why it\'s better, and what to do next.'},
+  {id:'trust',name:'Trust deficit',desc:'User doubts quality/safety/returns/delivery or lacks social proof before committing.'},
+  {id:'friction',name:'Friction / UX (incl. performance)',desc:'User is slowed or blocked by speed, layout, complexity, steps, forms, or mobile UX.'},
+  {id:'offer',name:'Offer weakness',desc:'Offer lacks obvious value vs alternatives (price/packaging/bundles/incentives). Diagnose only after clarity+trust.'},
+  {id:'discovery',name:'Discovery / Navigation failure',desc:'User cannot easily find, browse, or progress due to poor navigation, filtering, sorting, or information architecture.'},
+];
+
+const SIGNALS_DATA = [
+  // PDP - Pre-Cart → Add to Cart
+  {id:'SIG-PDP-F-ADINTEPROMISMISSIN-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Ad/intent promise missing in first fold',check:'Ad/search promise is NOT clearly repeated in the first screen',rootCause:'Intent / Message mismatch',sev:3,input:'No',notes:''},
+  {id:'SIG-PDP-F-BENEFIHEADLIMISSIN-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Benefit-led headline missing',check:'No clear benefit (only product name) visible above fold',rootCause:'Clarity failure',sev:3,input:'No',notes:''},
+  {id:'SIG-PDP-F-PRICEOROFFER-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Price or offer missing above fold',check:'Price, discount, or value cue NOT visible without scroll',rootCause:'Clarity failure',sev:2,input:'No',notes:''},
+  {id:'SIG-PDP-F-PRIMARCTAMISSIN-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Primary CTA missing above fold (mobile)',check:'ATC/Buy CTA NOT visible without scroll on mobile',rootCause:'Friction / UX (incl. performance)',sev:3,input:'No',notes:''},
+  {id:'SIG-PDP-F-STICKYATCMISSIN-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Sticky ATC missing (mobile)',check:'Sticky ATC NOT present while scrolling',rootCause:'Friction / UX (incl. performance)',sev:2,input:'No',notes:''},
+  {id:'SIG-PDP-F-VARIANSELECTFRICTI-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Variant selection friction present',check:'More than 2 steps required before ATC',rootCause:'Friction / UX (incl. performance)',sev:2,input:'No',notes:''},
+  {id:'SIG-PDP-F-REVIEWNOTVISIBL-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Reviews not visible near top',check:'Rating/count NOT visible within 1 scroll',rootCause:'Trust deficit',sev:3,input:'No',notes:''},
+  {id:'SIG-PDP-F-SHIPPIRETURNUNCLEA-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Shipping & returns unclear',check:'ETA, cost, or returns NOT visible before ATC',rootCause:'Trust deficit',sev:3,input:'No',notes:''},
+  {id:'SIG-PDP-F-PERFORDELAYON-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Performance delay on interaction',check:'Noticeable delay (3–5s) before CTA becomes usable',rootCause:'Friction / UX (incl. performance)',sev:3,input:'No',notes:''},
+  {id:'SIG-PDP-F-SCROLLDEPTHCOLLAP-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Scroll depth collapse',check:'<60% users reach ATC section',rootCause:'Clarity failure',sev:2,input:'No',notes:''},
+  {id:'SIG-PDP-F-BENEFISHOWNAFTER-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Benefits shown after specs',check:'Benefits appear below ingredients/specs/features instead of above fold',rootCause:'Clarity failure',sev:3,input:'No',notes:''},
+  {id:'SIG-PDP-F-OUTCOMFRAMINMISSIN-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Outcome framing missing',check:'Copy focuses on features, not outcomes or results',rootCause:'Clarity failure',sev:2,input:'No',notes:''},
+  {id:'SIG-PDP-F-CLAIMSLACKVISUAL-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Claims lack visual proof',check:'Claims shown without UGC, before-after, or demo proof',rootCause:'Trust deficit',sev:3,input:'No',notes:''},
+  {id:'SIG-PDP-F-VISUALHIERARBROKEN-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Visual hierarchy broken',check:'Image → title → reviews → price → CTA order is not clear',rootCause:'Friction / UX (incl. performance)',sev:3,input:'No',notes:''},
+  {id:'SIG-PDP-F-MEDIAOVERLOPRESEN-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',signal:'Media overload present',check:'Too many images/videos without clear priority or order',rootCause:'Friction / UX (incl. performance)',sev:2,input:'No',notes:''},
+  {id:'SIG-PDP-E-COMPARTABLE-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Enhancement',signal:'Comparison table',check:'Feature/benefit comparison visible',rootCause:'UNMAPPED',sev:1,input:'No',notes:''},
+  {id:'SIG-PDP-E-UGCABOVEFOLD-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Enhancement',signal:'UGC above fold',check:'Real customer photos/videos near hero',rootCause:'UNMAPPED',sev:2,input:'No',notes:''},
+  {id:'SIG-PDP-E-BUNDLEANCHOR-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Enhancement',signal:'Bundle anchoring',check:'Higher-value bundle visually preferred',rootCause:'UNMAPPED',sev:2,input:'No',notes:''},
+  {id:'SIG-PDP-E-DYNAMIURGENC-01',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Enhancement',signal:'Dynamic urgency',check:'Stock / delivery / demand nudges',rootCause:'UNMAPPED',sev:1,input:'No',notes:''},
+  // Collection
+  {id:'SIG-COL-F-PRODUCCARDCLARIT-01',constraint:'Pre-Cart → Add to Cart',surface:'Collection / Category Page',type:'Failure',signal:'Product card clarity missing',check:'Image, price, or key badge NOT clearly visible',rootCause:'Clarity failure',sev:3,input:'No',notes:''},
+  {id:'SIG-COL-F-QUICKATCFRICTI-01',constraint:'Pre-Cart → Add to Cart',surface:'Collection / Category Page',type:'Failure',signal:'Quick ATC friction present',check:'ATC requires hover, drawer, or extra interaction',rootCause:'Friction / UX (incl. performance)',sev:2,input:'No',notes:''},
+  {id:'SIG-COL-F-FILTERUSABILISSUES-01',constraint:'Pre-Cart → Add to Cart',surface:'Collection / Category Page',type:'Failure',signal:'Filter usability issues',check:'Filters cause confusion or reload issues',rootCause:'Discovery / Navigation failure',sev:2,input:'No',notes:''},
+  {id:'SIG-COL-F-TRUSTCUESMISSIN-01',constraint:'Pre-Cart → Add to Cart',surface:'Collection / Category Page',type:'Failure',signal:'Trust cues missing on cards',check:'Ratings or badges NOT visible on product cards',rootCause:'Trust deficit',sev:2,input:'No',notes:''},
+  {id:'SIG-COL-F-INTENTFILTERMISSIN-01',constraint:'Pre-Cart → Add to Cart',surface:'Collection / Category Page',type:'Failure',signal:'Intent-based filters missing',check:'No filters available for goal, use-case, or category',rootCause:'Discovery / Navigation failure',sev:3,input:'No',notes:''},
+  {id:'SIG-COL-E-QUICKATCENABLE-01',constraint:'Pre-Cart → Add to Cart',surface:'Collection / Category Page',type:'Enhancement',signal:'Quick ATC enablement',check:'One-click ATC without PDP',rootCause:'UNMAPPED',sev:2,input:'No',notes:''},
+  // Cart
+  {id:'SIG-CART-F-CHECKOCTANOT-01',constraint:'Cart → Checkout',surface:'Cart',type:'Failure',signal:'Checkout CTA not dominant',check:'CTA is not the most visually prominent element',rootCause:'Clarity failure',sev:3,input:'No',notes:''},
+  {id:'SIG-CART-F-SURPRICOSTSPRESEN-01',constraint:'Cart → Checkout',surface:'Cart',type:'Failure',signal:'Surprise costs present',check:'Shipping or taxes appear unexpectedly',rootCause:'Trust deficit',sev:3,input:'No',notes:''},
+  {id:'SIG-CART-F-EXPRESCHECKOMISSIN-01',constraint:'Cart → Checkout',surface:'Cart',type:'Failure',signal:'Express checkout missing',check:'Shop Pay / UPI / Wallets not available',rootCause:'Friction / UX (incl. performance)',sev:2,input:'No',notes:''},
+  {id:'SIG-CART-F-CARTDISTRAPRESEN-01',constraint:'Cart → Checkout',surface:'Cart',type:'Failure',signal:'Cart distractions present',check:'Popups or upsells block checkout flow',rootCause:'Friction / UX (incl. performance)',sev:2,input:'No',notes:''},
+  {id:'SIG-CART-F-CARTPERFORLAG-01',constraint:'Cart → Checkout',surface:'Cart',type:'Failure',signal:'Cart performance lag',check:'Cart interactions feel slow or delayed',rootCause:'Friction / UX (incl. performance)',sev:2,input:'No',notes:''},
+  {id:'SIG-CART-F-OFFERPROGREUNCLEA-01',constraint:'Cart → Checkout',surface:'Cart',type:'Failure',signal:'Offer progress unclear',check:'Free-shipping or offer threshold not visible',rootCause:'Clarity failure',sev:2,input:'No',notes:''},
+  {id:'SIG-CART-F-COGNITOVERLOPRESEN-01',constraint:'Cart → Checkout',surface:'Cart',type:'Failure',signal:'Cognitive overload present',check:'Too many upsells or competing messages',rootCause:'Friction / UX (incl. performance)',sev:2,input:'No',notes:''},
+  {id:'SIG-CART-E-FREESHIPPIPROGRE-01',constraint:'Cart → Checkout',surface:'Cart',type:'Enhancement',signal:'Free shipping progress bar',check:'Clear incentive to proceed',rootCause:'UNMAPPED',sev:1,input:'No',notes:''},
+  {id:'SIG-CART-E-SMARTUPSELLNONBLO-01',constraint:'Cart → Checkout',surface:'Cart',type:'Enhancement',signal:'Smart upsell (non-blocking)',check:'Optional, fast add',rootCause:'UNMAPPED',sev:1,input:'No',notes:''},
+  // Checkout
+  {id:'SIG-CHECK-F-GUESTCHECKOUNAVAI-01',constraint:'Checkout → Purchase',surface:'Checkout',type:'Failure',signal:'Guest checkout unavailable',check:'Account creation is mandatory',rootCause:'Friction / UX (incl. performance)',sev:3,input:'No',notes:''},
+  {id:'SIG-CHECK-F-PAYOPTIONINSUFF-01',constraint:'Checkout → Purchase',surface:'Checkout',type:'Failure',signal:'Pay options insufficient',check:'UPI / wallets / COD missing',rootCause:'Offer weakness',sev:3,input:'No',notes:''},
+  {id:'SIG-CHECK-F-FORMFRICTIPRESEN-01',constraint:'Checkout → Purchase',surface:'Checkout',type:'Failure',signal:'Form friction present',check:'Too many fields or broken autofill',rootCause:'Friction / UX (incl. performance)',sev:3,input:'No',notes:''},
+  {id:'SIG-CHECK-F-TRUSTCUESMISSIN-01',constraint:'Checkout → Purchase',surface:'Checkout',type:'Failure',signal:'Trust cues missing',check:'Security, returns, or reassurance not visible',rootCause:'Trust deficit',sev:2,input:'No',notes:''},
+  {id:'SIG-CHECK-F-PAYMENFAILUROBSERV-01',constraint:'Checkout → Purchase',surface:'Checkout',type:'Failure',signal:'Payment failures observed',check:'Errors or drop-offs reported',rootCause:'Friction / UX (incl. performance)',sev:3,input:'No',notes:''},
+  {id:'SIG-CHECK-F-CODNOTVISIBL-01',constraint:'Checkout → Purchase',surface:'Checkout',type:'Failure',signal:'COD not visible early',check:'COD option hidden or shown too late',rootCause:'Trust deficit',sev:3,input:'No',notes:''},
+  {id:'SIG-CHECK-F-DELIVEETAMISSIN-01',constraint:'Checkout → Purchase',surface:'Checkout',type:'Failure',signal:'Delivery ETA missing',check:'Delivery ETA not clearly stated',rootCause:'Trust deficit',sev:2,input:'No',notes:''},
+  {id:'SIG-CHECK-E-ONEPAGCHECKO-01',constraint:'Checkout → Purchase',surface:'Checkout',type:'Enhancement',signal:'One-page checkout',check:'Reduced steps',rootCause:'UNMAPPED',sev:2,input:'No',notes:''},
+  {id:'SIG-CHECK-E-SMARTADDRESAUTOFI-01',constraint:'Checkout → Purchase',surface:'Checkout',type:'Enhancement',signal:'Smart address autofill',check:'Faster completion',rootCause:'UNMAPPED',sev:1,input:'No',notes:''},
+  // All
+  {id:'SIG-ALL-F-MOBILEEXPERIBROKEN-01',constraint:'All',surface:'All',type:'Failure',signal:'Mobile experience broken',check:'Mobile CVR gap >40%',rootCause:'Friction / UX (incl. performance)',sev:3,input:'No',notes:''},
+  {id:'SIG-ALL-F-COREWEBVITALS-01',constraint:'All',surface:'All',type:'Failure',signal:'Core Web Vitals poor',check:'LCP >4s or INP issues',rootCause:'Friction / UX (incl. performance)',sev:3,input:'No',notes:''},
+  {id:'SIG-ALL-F-SCROLLINTENTMISMAT-01',constraint:'All',surface:'All',type:'Failure',signal:'Scroll intent mismatch',check:'Users do not reach decision-making sections',rootCause:'Intent / Message mismatch',sev:3,input:'No',notes:''},
+  {id:'SIG-ALL-F-REPEATRECOMM-01',constraint:'All',surface:'All',type:'Failure',signal:'Repeated recommendations',check:'Same fixes suggested again from past cycle',rootCause:'Discovery / Navigation failure',sev:2,input:'No',notes:''},
+  {id:'SIG-ALL-E-PERSONENGINE-01',constraint:'All',surface:'All',type:'Enhancement',signal:'Personalization engine',check:'Cohort-aware content',rootCause:'UNMAPPED',sev:1,input:'No',notes:''},
+  {id:'SIG-ALL-E-CROMEMORYUSAGE-01',constraint:'All',surface:'All',type:'Enhancement',signal:'CRO memory usage',check:'Past learnings reused',rootCause:'UNMAPPED',sev:1,input:'No',notes:''},
+];
+
+const FIX_LIBRARY_SAMPLE = [
+  {id:'FL-PDP-F-001',signal:'Ad/intent promise missing in first fold',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',rootCause:'Intent / Message mismatch',sev:3,playbook:'Make first fold mirror the click promise with exact product + benefit + offer in the first 2 lines.',solutions:'V1: Add "You\'re here for X → Get Y" headline; V2: Add campaign-matched hero badge; V3: Use above-fold module that swaps copy by campaign/UTM',effort:'S',impact:'H',validate:'Heatmap: first-fold engagement, ATC CTR lift, reduced bounce',testType:'A/B Test'},
+  {id:'FL-PDP-F-002',signal:'Benefit-led headline missing',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',rootCause:'Clarity failure',sev:3,playbook:'Add a benefit-first headline above fold, not just product name.',solutions:'V1: "Result in X days" headline; V2: "Top 1–2 benefits" subhead; V3: Add "Who it\'s for" one-liner',effort:'S',impact:'H',validate:'5-sec test pass, scroll depth improves, ATC rate up',testType:'A/B Test'},
+  {id:'FL-PDP-F-003',signal:'Price or offer missing above fold',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',rootCause:'Clarity failure',sev:2,playbook:'Show price + savings + key offer cue above fold near CTA.',solutions:'V1: Price block near CTA; V2: Savings badge "Save ₹X"; V3: Show free shipping threshold',effort:'S',impact:'M',validate:'ATC CTR up, fewer price-related exits',testType:'A/B Test'},
+  {id:'FL-PDP-F-004',signal:'Primary CTA missing above fold (mobile)',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',rootCause:'Friction / UX (incl. performance)',sev:3,playbook:'Ensure ATC/Buy is visible without scroll on mobile, with sticky fallback.',solutions:'V1: Move CTA higher; V2: Reduce hero height on mobile; V3: Add sticky ATC bar always visible',effort:'M',impact:'H',validate:'CTA reach >70%, ATC rate improves on mobile',testType:'Direct Deploy'},
+  {id:'FL-PDP-F-005',signal:'Sticky ATC missing (mobile)',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',rootCause:'Friction / UX (incl. performance)',sev:2,playbook:'Add sticky ATC (or sticky "Choose variant → ATC") after first scroll.',solutions:'V1: Sticky ATC with price; V2: Sticky ATC with variant summary; V3: Sticky "Buy now" + "Add to cart" dual CTA',effort:'M',impact:'M',validate:'Mobile ATC rate up, reduced scroll abandonment',testType:'Direct Deploy'},
+  {id:'FL-PDP-F-007',signal:'Reviews not visible near top',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',rootCause:'Trust deficit',sev:3,playbook:'Add rating + count near title, and show 1–2 review highlights near CTA.',solutions:'V1: Rating under title; V2: Review highlights carousel above fold; V3: "Trusted by X customers" badge',effort:'S',impact:'H',validate:'Review clicks up, ATC rate up, reduced hesitation',testType:'A/B Test'},
+  {id:'FL-PDP-F-008',signal:'Shipping & returns unclear',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',rootCause:'Trust deficit',sev:3,playbook:'Make delivery ETA + return policy visible before ATC decision.',solutions:'V1: Delivery line near CTA; V2: Returns/Exchange one-liner near CTA; V3: Tooltip/accordion "Shipping & returns" above fold',effort:'S',impact:'H',validate:'Reduced checkout abandonment, ATC to checkout improves',testType:'A/B Test'},
+  {id:'FL-PDP-F-009',signal:'Performance delay on interaction',constraint:'Pre-Cart → Add to Cart',surface:'Product Detail Page (PDP)',type:'Failure',rootCause:'Friction / UX (incl. performance)',sev:3,playbook:'Fix input delay and heavy scripts, especially on mobile PDP.',solutions:'V1: Remove heavy apps from PDP; V2: Defer non-critical scripts; V3: Optimize images/video loading + lazy load',effort:'L',impact:'H',validate:'LCP/INP improves, rage clicks down, ATC up',testType:'Holdout (Post-Deploy Measurement)'},
+  {id:'FL-CART-F-032',signal:'Checkout CTA not dominant',constraint:'Cart → Checkout',surface:'Cart',type:'Failure',rootCause:'Clarity failure',sev:3,playbook:'Make checkout CTA the most prominent element, remove competition.',solutions:'V1: Bigger CTA + contrasting style; V2: Move CTA above upsells; V3: Reduce competing buttons',effort:'S',impact:'H',validate:'Checkout-start rate up, click heatmap shows CTA dominance',testType:'Direct Deploy'},
+  {id:'FL-CART-F-033',signal:'Surprise costs present',constraint:'Cart → Checkout',surface:'Cart',type:'Failure',rootCause:'Trust deficit',sev:3,playbook:'Show shipping/taxes estimate and delivery info before checkout.',solutions:'V1: Shipping estimator in cart; V2: Show "Calculated at checkout" clearly; V3: Show free shipping threshold + progress',effort:'M',impact:'H',validate:'Cart→checkout rate up, fewer exits after shipping view',testType:'Direct Deploy'},
+  {id:'FL-CART-F-034',signal:'Express checkout missing',constraint:'Cart → Checkout',surface:'Cart',type:'Failure',rootCause:'Friction / UX (incl. performance)',sev:2,playbook:'Enable fast-pay options and surface them clearly.',solutions:'V1: Enable Shop Pay/Apple Pay/Google Pay; V2: Place express above main CTA; V3: Show "Fast checkout" label',effort:'M',impact:'M',validate:'Checkout-start up, completion up for mobile',testType:'Phased Rollout'},
+  {id:'FL-CART-F-035',signal:'Cart distractions present',constraint:'Cart → Checkout',surface:'Cart',type:'Failure',rootCause:'Friction / UX (incl. performance)',sev:2,playbook:'Remove blockers that delay checkout (popups, forced steps, heavy upsells).',solutions:'V1: Make upsells non-blocking; V2: Remove popups in cart; V3: Collapse long sections into accordions',effort:'M',impact:'M',validate:'Cart→checkout up, reduced time in cart',testType:'Direct Deploy'},
+  {id:'FL-CHK-F-039',signal:'Guest checkout unavailable',constraint:'Checkout → Purchase',surface:'Checkout',type:'Failure',rootCause:'Friction / UX (incl. performance)',sev:3,playbook:'Enable guest checkout and remove forced account creation.',solutions:'V1: Guest checkout on; V2: Move account create post-purchase; V3: Social login option',effort:'M',impact:'H',validate:'Checkout completion rate up, form abandonment down',testType:'Phased Rollout'},
+  {id:'FL-CHK-F-040',signal:'Pay options insufficient',constraint:'Checkout → Purchase',surface:'Checkout',type:'Failure',rootCause:'Offer weakness',sev:3,playbook:'Add the right local payment options and prioritize them.',solutions:'V1: Add COD/UPI/BNPL where relevant; V2: Highlight popular method first; V3: Show payment badges early',effort:'M',impact:'H',validate:'Payment-step drop-offs down, completion up',testType:'Phased Rollout'},
+  {id:'FL-CHK-F-041',signal:'Form friction present',constraint:'Checkout → Purchase',surface:'Checkout',type:'Failure',rootCause:'Friction / UX (incl. performance)',sev:3,playbook:'Minimize fields, fix autofill, reduce errors.',solutions:'V1: Remove optional fields; V2: Address autocomplete; V3: Inline error messaging and formatting hints',effort:'L',impact:'H',validate:'Form completion time down, completion rate up',testType:'Phased Rollout'},
+  {id:'FL-CHK-F-070',signal:'COD not visible early',constraint:'Checkout → Purchase',surface:'Checkout',type:'Failure',rootCause:'Trust deficit',sev:3,playbook:'Make COD availability and rules clear early.',solutions:'V1: COD badge in payment step; V2: COD eligibility text; V3: Default COD option visible if eligible',effort:'M',impact:'H',validate:'Payment-step drop-offs down, completion up',testType:'Phased Rollout'},
+  {id:'FL-ALL-F-046',signal:'Mobile experience broken',constraint:'All',surface:'All',type:'Failure',rootCause:'Friction / UX (incl. performance)',sev:3,playbook:'Fix mobile usability gaps and layout breakpoints first.',solutions:'V1: Fix spacing and tap targets; V2: Reduce mobile hero height; V3: Fix sticky elements overlapping CTA',effort:'L',impact:'H',validate:'Mobile CVR gap reduces, rage taps down',testType:'Holdout (Post-Deploy Measurement)'},
+  {id:'FL-ALL-F-047',signal:'Core Web Vitals poor',constraint:'All',surface:'All',type:'Failure',rootCause:'Friction / UX (incl. performance)',sev:3,playbook:'Optimize for LCP/INP/CLS, remove heavy apps and unoptimized media.',solutions:'V1: Compress images; V2: Defer scripts; V3: Reduce theme bloat and app embeds',effort:'L',impact:'H',validate:'PageSpeed improves, ATC/CVR lifts across funnel',testType:'Holdout (Post-Deploy Measurement)'},
+];
+
+// ==================== STATE ====================
+let signalsState = {};
+SIGNALS_DATA.forEach(s => signalsState[s.id] = {input: s.input, notes: s.notes});
+
+let execRows = [];
+let memoryRows = [];
+
+// ==================== NAVIGATION ====================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event && event.target && event.target.classList.add('active');
+  const idx = ['how','inputs','direction','source','signals','diagnosis','fixlib','fixexec','memory','benchmarks'].indexOf(id);
+  if (idx >= 0) document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  
+  if (id === 'signals') renderSignals();
+  if (id === 'diagnosis') renderDiagnosis();
+  if (id === 'fixlib') renderFixLibrary();
+  if (id === 'benchmarks') renderBenchmarks();
+  if (id === 'direction') runEngine();
+  if (id === 'source') updateSourceLens();
+}
+
+// ==================== CALC AUTO ====================
+function calcAuto() {
+  const sessions = parseFloat(document.getElementById('in-sessions').value) || 0;
+  const orders = parseFloat(document.getElementById('in-orders').value) || 0;
+  const revenue = parseFloat(document.getElementById('in-revenue').value) || 0;
+  const atc = parseFloat(document.getElementById('in-atc').value) || 0;
+  const ctc = parseFloat(document.getElementById('in-ctc').value) || 0;
+  const ctp = parseFloat(document.getElementById('in-ctp').value) || 0;
+  const aov = parseFloat(document.getElementById('in-aov').value) || 0;
+  const category = document.getElementById('in-category').value;
+
+  const cvr = sessions > 0 ? orders / sessions : 0;
+  const rpv = sessions > 0 ? revenue / sessions : 0;
+
+  document.getElementById('auto-cvr').value = cvr > 0 ? (cvr * 100).toFixed(2) + '%' : '—';
+  document.getElementById('auto-rpv').value = rpv > 0 ? '₹' + rpv.toFixed(2) : '—';
+
+  // AOV Band
+  let aovBand = '';
+  if (aov > 0) {
+    if (aov < 500) aovBand = '<500';
+    else if (aov <= 2000) aovBand = '500-2000';
+    else if (aov <= 5000) aovBand = '2000-5000';
+    else aovBand = '5000+';
+  }
+  document.getElementById('auto-aov-band').value = aovBand || '—';
+  document.getElementById('auto-bench-key').value = category && aovBand ? `IN|${category}|${aovBand}` : '—';
+
+  // Update KPI cards
+  updateKPICard('kpi-cvr', cvr, BENCHMARKS_GENERIC.cvr, '%', 'kpi-cvr-gap');
+  updateKPICard('kpi-atc', atc, BENCHMARKS_GENERIC.atc, '%', 'kpi-atc-gap');
+  updateKPICard('kpi-ctc', ctc, BENCHMARKS_GENERIC.ctc, '%', 'kpi-ctc-gap');
+  updateKPICard('kpi-ctp', ctp, BENCHMARKS_GENERIC.ctp, '%', 'kpi-ctp-gap');
+
+  if (rpv > 0) document.getElementById('kpi-rpv').textContent = '₹' + rpv.toFixed(0);
+  else document.getElementById('kpi-rpv').textContent = '—';
+
+  updateSourceLens();
+}
+
+function updateKPICard(valueId, actual, bench, suffix, gapId) {
+  const el = document.getElementById(valueId);
+  const gapEl = document.getElementById(gapId);
+  const card = el.closest('.kpi-card');
+  
+  if (!actual || actual === 0) {
+    el.textContent = '—';
+    card.className = 'kpi-card neutral';
+    gapEl.textContent = '';
+    return;
+  }
+  
+  el.textContent = (actual * 100).toFixed(1) + suffix;
+  const gap = ((actual - bench) / bench * 100).toFixed(1);
+  
+  if (actual >= bench) {
+    card.className = 'kpi-card good';
+    gapEl.className = 'kpi-gap up';
+    gapEl.textContent = '+' + gap + '% vs bench';
+  } else {
+    card.className = 'kpi-card bad';
+    gapEl.className = 'kpi-gap down';
+    gapEl.textContent = gap + '% vs bench';
+  }
+}
+
+// ==================== DIRECTION ENGINE ====================
+function runEngine() {
+  const sessions = parseFloat(document.getElementById('in-sessions').value) || 0;
+  const atc = parseFloat(document.getElementById('in-atc').value) || 0;
+  const ctc = parseFloat(document.getElementById('in-ctc').value) || 0;
+  const ctp = parseFloat(document.getElementById('in-ctp').value) || 0;
+  const orders = parseFloat(document.getElementById('in-orders').value) || 0;
+  const mobileCvr = parseFloat(document.getElementById('in-mobile-cvr').value) || 0;
+  const deskCvr = parseFloat(document.getElementById('in-desk-cvr').value) || 0;
+  const paidShare = parseFloat(document.getElementById('in-paid-share').value) || 0;
+  
+  const cvr = sessions > 0 && orders > 0 ? orders / sessions : 0;
+  
+  const benches = {cvr: 0.014, atc: 0.046, ctc: 0.52, ctp: 0.30};
+
+  function calcSev(actual, bench) {
+    if (!actual || actual === 0) return 0;
+    const pct = (bench - actual) / bench;
+    if (pct <= 0) return 0;
+    if (pct < 0.1) return 1;
+    if (pct < 0.2) return 2;
+    if (pct < 0.35) return 3;
+    if (pct < 0.5) return 4;
+    return 5;
+  }
+
+  const metrics = [
+    {id: 'cvr', name: 'Store CVR', actual: cvr, bench: benches.cvr},
+    {id: 'atc', name: 'Pre-Cart → Add to Cart', actual: atc, bench: benches.atc},
+    {id: 'ctc', name: 'Cart → Checkout', actual: ctc, bench: benches.ctc},
+    {id: 'ctp', name: 'Checkout → Purchase', actual: ctp, bench: benches.ctp},
+  ];
+
+  let worstSev = 0;
+  let constraint = null;
+  let why = '';
+
+  metrics.forEach(m => {
+    const gap = m.actual > 0 ? ((m.actual - m.bench) / m.bench * 100).toFixed(1) : '—';
+    const pct = m.actual > 0 ? ((m.bench - m.actual) / m.bench * 100).toFixed(1) : '—';
+    const sev = m.actual > 0 ? calcSev(m.actual, m.bench) : 0;
+
+    document.getElementById(`dir-${m.id}-a`).textContent = m.actual > 0 ? (m.actual * 100).toFixed(2) + '%' : '—';
+    document.getElementById(`dir-${m.id}-gap`).textContent = m.actual > 0 ? (parseFloat(gap) >= 0 ? '+' : '') + gap + 'pp' : '—';
+    document.getElementById(`dir-${m.id}-pct`).textContent = m.actual > 0 ? (parseFloat(pct) >= 0 ? '-' : '+') + Math.abs(pct) + '%' : '—';
+    document.getElementById(`dir-${m.id}-sev`).textContent = sev;
+    
+    const statusEl = document.getElementById(`dir-${m.id}-status`);
+    if (m.actual >= m.bench) {
+      statusEl.innerHTML = '<span class="badge badge-win">Above Bench</span>';
+    } else if (sev >= 3) {
+      statusEl.innerHTML = '<span class="badge badge-loss">Critical Gap</span>';
+    } else if (sev > 0) {
+      statusEl.innerHTML = '<span class="badge badge-flat">Below Bench</span>';
+    } else {
+      statusEl.innerHTML = '<span style="color:var(--white4)">—</span>';
+    }
+
+    if (sev > worstSev && m.id !== 'cvr') {
+      worstSev = sev;
+      constraint = m.name;
+      const gapAbs = m.actual > 0 ? Math.abs(((m.actual - m.bench) / m.bench) * 100).toFixed(1) : 0;
+      why = `${m.name} is ${gapAbs}% below benchmark (${(m.bench * 100).toFixed(1)}%). Severity: ${sev}/5.`;
+    }
+  });
+
+  const constraintEl = document.getElementById('constraint-value');
+  const whyEl = document.getElementById('constraint-why');
+
+  if (!constraint) {
+    constraintEl.textContent = 'Enter inputs to determine constraint →';
+    whyEl.textContent = '';
+  } else {
+    constraintEl.textContent = constraint;
+    whyEl.textContent = why;
+    document.getElementById('sig-constraint').textContent = constraint;
+    document.getElementById('diag-constraint').textContent = constraint;
+  }
+
+  // Paid traffic
+  document.getElementById('dir-paid-status').innerHTML = paidShare >= 0.30 
+    ? '<span class="badge badge-win">YES — Paid is ≥30%. Consider Source Lens.</span>'
+    : '<span class="badge badge-flat">NO — Paid share below 30%</span>';
+
+  // A/B testing
+  document.getElementById('dir-ab-status').innerHTML = sessions >= 3000
+    ? '<span class="badge badge-win">Session threshold met. A/B testing is valid.</span>'
+    : '<span class="badge badge-warn">Session threshold NOT met. Avoid A/B testing. Deploy best practices.</span>';
+
+  // Device
+  const deviceGap = mobileCvr > 0 && deskCvr > 0 
+    ? Math.abs((mobileCvr - deskCvr) / deskCvr * 100).toFixed(1) 
+    : null;
+  document.getElementById('dir-device-status').textContent = deviceGap
+    ? `Mobile CVR gap vs Desktop: ${deviceGap}%${deviceGap > 40 ? ' — Critical mobile gap detected' : ''}`
+    : '—';
+
+  // Update related pages
+  document.getElementById('sig-surface').textContent = document.getElementById('in-surface').value || '—';
+  document.getElementById('diag-surface').textContent = document.getElementById('in-surface').value || '—';
+  document.getElementById('diag-paid').textContent = paidShare >= 0.30 ? 'YES' : 'NO';
+}
+
+// ==================== SOURCE LENS ====================
+function updateSourceLens() {
+  const constraint = document.getElementById('constraint-value')?.textContent || '';
+  const paidShare = parseFloat(document.getElementById('in-paid-share').value) || 0;
+  const paidAtc = parseFloat(document.getElementById('in-paid-atc').value) || 0;
+  const siteAtc = parseFloat(document.getElementById('in-site-atc').value) || 0;
+
+  document.getElementById('sl-constraint').textContent = constraint || '—';
+  document.getElementById('sl-paid').textContent = paidShare > 0 ? (paidShare * 100).toFixed(0) + '%' : '—';
+
+  const isPreCart = constraint.includes('Pre-Cart') || constraint.includes('Add to Cart');
+  const isPaidSufficient = paidShare >= 0.30;
+
+  document.getElementById('sl-con-status').innerHTML = isPreCart
+    ? '<span class="badge badge-pass">PASS</span>'
+    : '<span class="badge badge-fail">FAIL</span>';
+  document.getElementById('sl-paid-status').innerHTML = isPaidSufficient
+    ? '<span class="badge badge-pass">PASS</span>'
+    : '<span class="badge badge-fail">FAIL</span>';
+
+  if (paidAtc > 0 && siteAtc > 0) {
+    const underperform = ((siteAtc - paidAtc) / siteAtc * 100).toFixed(1);
+    document.getElementById('sl-underperform').textContent = underperform + '% (Paid underperforms site)';
+    document.getElementById('sl-platform-gap').value = underperform + '% gap between paid and site ATC';
+  }
+
+  const valid = isPreCart && isPaidSufficient;
+  document.getElementById('sl-conclusion-text').textContent = valid
+    ? 'Source Lens is VALID. Traffic is a meaningful factor. Evaluate Meta vs Google performance gap to determine CRO vs Marketing ownership.'
+    : 'Source Lens NOT applicable. Traffic analysis not needed. Action: Fix the page using Diagnosis Engine.';
+
+  document.getElementById('sl-final-text') && null;
+  document.getElementById('sl-final-conclusion').textContent = valid
+    ? 'CONCLUSION: Source Lens is Valid. NEXT STEPS: Evaluate paid platform performance gap. If Meta underperforms by 20%+, flag for Marketing. If Google is close to site rate, focus CRO on page execution.'
+    : 'CONCLUSION: Source Lens not applicable. NEXT STEPS (CRO): Treat this as an execution-led issue. Fix the page based on Direction + Diagnosis Engine. NEXT STEPS (MARKETING): No traffic changes required for this constraint.';
+}
+
+// ==================== SIGNALS ====================
+function renderSignals() {
+  const tbody = document.getElementById('signals-tbody');
+  const filterConstraint = document.getElementById('sig-filter').value;
+  const filterType = document.getElementById('sig-type-filter').value;
+  const filterFlagged = document.getElementById('sig-flagged-filter').value;
+
+  let filtered = SIGNALS_DATA.filter(s => {
+    if (filterConstraint !== 'all' && s.constraint !== filterConstraint) return false;
+    if (filterType !== 'all' && s.type !== filterType) return false;
+    if (filterFlagged === 'yes' && signalsState[s.id].input !== 'Yes') return false;
+    return true;
+  });
+
+  tbody.innerHTML = filtered.map(s => {
+    const state = signalsState[s.id];
+    const score = state.input === 'Yes' ? s.sev : 0;
+    return `
+    <tr>
+      <td style="font-family:monospace; font-size:10px; color:var(--purple3)">${s.id}</td>
+      <td><span style="font-size:11px; color:var(--white3)">${s.constraint}</span></td>
+      <td><span style="font-size:11px; color:var(--white3)">${s.surface}</span></td>
+      <td><span class="badge badge-${s.type.toLowerCase()}">${s.type}</span></td>
+      <td style="font-weight:600">${s.signal}</td>
+      <td style="font-size:11px; color:var(--white3)">${s.check}</td>
+      <td><span style="font-size:11px; color:var(--purple4)">${s.rootCause}</span></td>
+      <td><div class="severity-dots">${[1,2,3].map(i => `<div class="severity-dot ${i <= s.sev ? 'active' : ''}"></div>`).join('')}</div></td>
+      <td>
+        <select style="background:var(--bg3); border:1px solid var(--border); border-radius:6px; padding:5px 8px; font-family:Poppins,sans-serif; font-size:12px; color:var(--white); outline:none; cursor:pointer;" 
+          onchange="signalsState['${s.id}'].input = this.value; updateSignalCounts(); renderDiagnosis();">
+          <option ${state.input === 'No' ? 'selected' : ''}>No</option>
+          <option ${state.input === 'Yes' ? 'selected' : ''}>Yes</option>
+        </select>
+      </td>
+      <td><div class="score-bar-wrap"><div class="score-bar-track"><div class="score-bar-fill" style="width:${score*33}%"></div></div><div class="score-num">${score}</div></div></td>
+      <td><input type="text" style="background:transparent; border:none; border-bottom:1px solid var(--border); color:var(--white2); font-family:Poppins,sans-serif; font-size:11px; width:140px; padding:3px 0; outline:none;" 
+        value="${state.notes}" placeholder="Add evidence..." 
+        onchange="signalsState['${s.id}'].notes = this.value"></td>
+    </tr>`;
+  }).join('');
+
+  updateSignalCounts();
+}
+
+function updateSignalCounts() {
+  const yesSignals = SIGNALS_DATA.filter(s => signalsState[s.id].input === 'Yes');
+  document.getElementById('sig-count').textContent = `${yesSignals.length} flagged`;
+  document.getElementById('sig-total').textContent = SIGNALS_DATA.length;
+  document.getElementById('sig-yes-count').textContent = yesSignals.length;
+  document.getElementById('sig-fail-count').textContent = yesSignals.filter(s => s.type === 'Failure').length;
+  document.getElementById('sig-enh-count').textContent = yesSignals.filter(s => s.type === 'Enhancement').length;
+}
+
+function filterSignals() { renderSignals(); }
+
+// ==================== DIAGNOSIS ====================
+function renderDiagnosis() {
+  const yesSignals = SIGNALS_DATA.filter(s => signalsState[s.id].input === 'Yes' && s.type === 'Failure');
+
+  const scores = {};
+  ROOT_CAUSES.forEach(rc => scores[rc.name] = 0);
+
+  yesSignals.forEach(s => {
+    if (scores.hasOwnProperty(s.rootCause)) {
+      scores[s.rootCause] += s.sev;
+    }
+  });
+
+  const maxScore = Math.max(...Object.values(scores), 1);
+  const sorted = ROOT_CAUSES.map(rc => ({...rc, score: scores[rc.name]}))
+    .sort((a, b) => b.score - a.score);
+
+  const primaryRC = sorted[0];
+  const isPrimary = idx => idx === 0 && sorted[idx].score > 0;
+
+  const list = document.getElementById('root-causes-list');
+  list.innerHTML = sorted.map((rc, idx) => `
+    <div class="root-cause-row ${isPrimary(idx) ? 'primary' : ''}">
+      <div>
+        <div class="root-cause-name">${rc.name} ${isPrimary(idx) ? '<span class="badge badge-win" style="margin-left:8px;">PRIMARY</span>' : ''}</div>
+        <div class="root-cause-desc">${rc.desc}</div>
+      </div>
+      <div class="score-bar-wrap" style="max-width:160px;">
+        <div class="score-bar-track"><div class="score-bar-fill" style="width:${maxScore > 0 ? (rc.score/maxScore*100) : 0}%"></div></div>
+        <div class="score-num">${rc.score}</div>
+      </div>
+      <select style="background:var(--bg3); border:1px solid var(--border); border-radius:6px; padding:5px 8px; font-family:Poppins,sans-serif; font-size:11px; color:var(--white); outline:none;">
+        <option>—</option><option>Primary</option><option>Secondary</option>
+      </select>
+      <input type="text" placeholder="Notes / Next checks..." style="background:var(--bg3); border:1px solid var(--border); border-radius:6px; padding:5px 10px; font-family:Poppins,sans-serif; font-size:11px; color:var(--white2); outline:none; min-width:180px;">
+    </div>
+  `).join('');
+
+  // Guardrail
+  const guardrailEl = document.getElementById('diag-guardrail');
+  const finalEl = document.getElementById('diag-final');
+  
+  if (yesSignals.length === 0) {
+    guardrailEl.innerHTML = '<span class="badge badge-flat">No failing signals detected. Return to SIGNALS tab and flag issues.</span>';
+    finalEl.textContent = 'No signals flagged yet. Flag failing signals first.';
+  } else if (yesSignals.length >= 3) {
+    guardrailEl.innerHTML = `<span class="badge badge-ok">OK</span> Proceed. ${yesSignals.length} signals flagged. Focus only on top 1–2 root causes.`;
+    finalEl.textContent = `Fix PRIMARY first (${primaryRC.name}). Pick top 3 failing Signals mapped to it. Re-run Signals after fix.`;
+  } else {
+    guardrailEl.innerHTML = `<span class="badge badge-warn">WARN</span> Only ${yesSignals.length} signal(s) flagged. Try to identify 3–8 signals before proceeding.`;
+    finalEl.textContent = 'Add more signal evidence before finalizing root cause.';
+  }
+}
+
+// ==================== FIX LIBRARY ====================
+function renderFixLibrary() {
+  const filterConstraint = document.getElementById('fl-constraint-filter').value;
+  const filterCause = document.getElementById('fl-cause-filter').value;
+  const filterType = document.getElementById('fl-type-filter').value;
+  const filterEffort = document.getElementById('fl-effort-filter').value;
+
+  let filtered = FIX_LIBRARY_SAMPLE.filter(f => {
+    if (filterConstraint !== 'all' && f.constraint !== filterConstraint) return false;
+    if (filterCause !== 'all' && f.rootCause !== filterCause) return false;
+    if (filterType !== 'all' && f.type !== filterType) return false;
+    if (filterEffort !== 'all' && f.effort !== filterEffort) return false;
+    return true;
+  });
+
+  document.getElementById('fl-total').textContent = FIX_LIBRARY_SAMPLE.length;
+  document.getElementById('fl-showing').textContent = filtered.length;
+
+  const list = document.getElementById('fix-library-list');
+  list.innerHTML = filtered.map(f => `
+    <div class="fix-card">
+      <div class="fix-card-header">
+        <div>
+          <div class="fix-card-id">${f.id}</div>
+          <div class="fix-card-title">${f.signal}</div>
+        </div>
+        <div class="fix-card-tags">
+          <span class="badge badge-${f.type.toLowerCase()}">${f.type}</span>
+          <span class="badge badge-${f.impact === 'H' ? 'failure' : f.impact === 'M' ? 'flat' : 'enhancement'}">Impact: ${f.impact}</span>
+          <span class="badge" style="background:rgba(139,92,246,0.12); color:var(--purple3);">Effort: ${f.effort}</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <span class="badge" style="background:rgba(99,102,241,0.1); color:#a5b4fc; font-size:10px;">${f.constraint}</span>
+        <span class="badge" style="background:rgba(20,184,166,0.1); color:#5eead4; font-size:10px;">${f.surface}</span>
+        <span class="badge" style="background:rgba(245,158,11,0.1); color:#fcd34d; font-size:10px;">${f.rootCause}</span>
+        <span class="badge" style="background:rgba(107,114,128,0.1); color:var(--white4); font-size:10px;">${f.testType}</span>
+      </div>
+      <div class="fix-card-body">${f.playbook}</div>
+      <div class="fix-solutions">
+        <strong>Fix Solutions</strong>
+        ${f.solutions}
+      </div>
+      <div class="fix-meta">
+        <div class="fix-meta-item">Validate: <span>${f.validate}</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterFixes() { renderFixLibrary(); }
+
+// ==================== FIX EXECUTION ====================
+function addExecRow() {
+  document.getElementById('exec-empty-row') && (document.getElementById('exec-empty-row').style.display = 'none');
+  const tbody = document.getElementById('exec-tbody');
+  const rowId = 'exec-row-' + Date.now();
+  const tr = document.createElement('tr');
+  tr.id = rowId;
+  tr.innerHTML = `
+    <td><input type="text" placeholder="Cycle-01" style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--white);font-family:Poppins,sans-serif;font-size:12px;width:70px;outline:none;padding:2px 0;"></td>
+    <td><input type="text" placeholder="FL-PDP-F-001" style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--purple3);font-family:Poppins,sans-serif;font-size:12px;width:110px;outline:none;padding:2px 0;"></td>
+    <td><input type="text" placeholder="Signal name..." style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--white2);font-family:Poppins,sans-serif;font-size:12px;width:140px;outline:none;padding:2px 0;"></td>
+    <td><select style="background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:4px 7px;font-family:Poppins,sans-serif;font-size:11px;color:var(--white);outline:none;"><option>Failure</option><option>Enhancement</option></select></td>
+    <td><input type="text" placeholder="Root cause..." style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--white3);font-family:Poppins,sans-serif;font-size:12px;width:120px;outline:none;padding:2px 0;"></td>
+    <td><input type="text" placeholder="Final solution..." style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--white2);font-family:Poppins,sans-serif;font-size:12px;width:140px;outline:none;padding:2px 0;"></td>
+    <td><select style="background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:4px 7px;font-family:Poppins,sans-serif;font-size:11px;color:var(--white);outline:none;"><option>S</option><option>M</option><option>L</option></select></td>
+    <td><select style="background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:4px 7px;font-family:Poppins,sans-serif;font-size:11px;color:var(--white);outline:none;"><option>A/B Test</option><option>Direct Deploy</option><option>Phased Rollout</option><option>Holdout</option><option>Observation</option></select></td>
+    <td><select style="background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:4px 7px;font-family:Poppins,sans-serif;font-size:11px;color:var(--white);outline:none;"><option>To Do</option><option>In Progress</option><option>Done</option></select></td>
+    <td><input type="text" placeholder="+X% | Win" style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--white2);font-family:Poppins,sans-serif;font-size:12px;width:90px;outline:none;padding:2px 0;"></td>
+    <td><input type="text" placeholder="V1" style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--white2);font-family:Poppins,sans-serif;font-size:12px;width:60px;outline:none;padding:2px 0;"></td>
+    <td><input type="text" placeholder="Comments..." style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--white3);font-family:Poppins,sans-serif;font-size:12px;width:120px;outline:none;padding:2px 0;"></td>
+    <td><input type="text" placeholder="Next action..." style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--white3);font-family:Poppins,sans-serif;font-size:12px;width:110px;outline:none;padding:2px 0;"></td>
+    <td><button onclick="document.getElementById('${rowId}').remove();" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#f87171;border-radius:4px;padding:3px 8px;cursor:pointer;font-size:10px;">✕</button></td>
+  `;
+  tbody.appendChild(tr);
+}
+
+function clearExecRows() {
+  document.getElementById('exec-tbody').innerHTML = '<tr id="exec-empty-row"><td colspan="14" style="text-align:center; color:var(--white4); padding:30px;">No execution rows yet. Add a fix row to start.</td></tr>';
+}
+
+// ==================== CRO MEMORY ====================
+function addMemoryRow() {
+  document.getElementById('mem-empty-row') && (document.getElementById('mem-empty-row').style.display = 'none');
+  const tbody = document.getElementById('memory-tbody');
+  const rowId = 'mem-row-' + Date.now();
+  const tr = document.createElement('tr');
+  tr.id = rowId;
+  const inp = (ph, w) => `<input type="text" placeholder="${ph}" style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--white2);font-family:Poppins,sans-serif;font-size:11px;width:${w || 90}px;outline:none;padding:2px 0;">`;
+  const sel = (opts) => `<select style="background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:3px 6px;font-family:Poppins,sans-serif;font-size:10px;color:var(--white);outline:none;">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
+  tr.innerHTML = `
+    <td>${inp('Cycle-01', 60)}</td>
+    <td>${inp('DD-MM-YY', 75)}</td>
+    <td>${inp('DD-MM-YY', 75)}</td>
+    <td>${sel(['Pre-Cart → Add to Cart','Cart → Checkout','Checkout → Purchase','All'])}</td>
+    <td>${sel(['Clarity failure','Trust deficit','Intent / Message mismatch','Friction / UX (incl. performance)','Offer weakness','Discovery / Navigation failure'])}</td>
+    <td>${inp('FL-PDP-F-001', 100)}</td>
+    <td>${inp('Final solution...', 130)}</td>
+    <td>${sel(['A/B Test','Direct Deploy','Phased Rollout','Holdout','Observation'])}</td>
+    <td>${inp('V1 / None', 60)}</td>
+    <td>${inp('ATC Rate', 80)}</td>
+    <td>${inp('3.5%', 60)}</td>
+    <td>${inp('+12%', 55)}</td>
+    <td>${sel(['Win','Flat','Loss','Inconclusive'])}</td>
+    <td>${inp('14', 45)}</td>
+    <td>${inp('5000', 60)}</td>
+    <td>${inp('Key learning...', 160)}</td>
+    <td>${inp('Next action...', 120)}</td>
+    <td><button onclick="document.getElementById('${rowId}').remove();" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#f87171;border-radius:4px;padding:3px 8px;cursor:pointer;font-size:10px;">✕</button></td>
+  `;
+  tbody.appendChild(tr);
+}
+
+// ==================== BENCHMARKS ====================
+function renderBenchmarks() {
+  const tbody = document.getElementById('bench-tbody');
+  tbody.innerHTML = INDIA_BENCHMARKS.map(b => `
+    <tr>
+      <td style="font-weight:600">${b.category}</td>
+      <td><span class="badge" style="background:rgba(139,92,246,0.1);color:var(--purple3);">₹${b.aov}</span></td>
+      <td>${(b.cvr*100).toFixed(2)}%</td>
+      <td>${(b.atc*100).toFixed(2)}%</td>
+      <td>${(b.ctc*100).toFixed(0)}%</td>
+      <td>${(b.ctp*100).toFixed(0)}%</td>
+      <td style="font-size:10px; color:var(--white4)">Conservative India default</td>
+    </tr>
+  `).join('');
+}
+
+// ==================== INIT ====================
+renderBenchmarks();
+renderSignals();
+
+// Make nav tabs clickable without event issue
+document.querySelectorAll('.nav-tab').forEach((tab, idx) => {
+  const pages = ['how','inputs','direction','source','signals','diagnosis','fixlib','fixexec','memory','benchmarks'];
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pages[idx]).classList.add('active');
+    if (pages[idx] === 'signals') renderSignals();
+    if (pages[idx] === 'diagnosis') renderDiagnosis();
+    if (pages[idx] === 'fixlib') renderFixLibrary();
+    if (pages[idx] === 'benchmarks') renderBenchmarks();
+    if (pages[idx] === 'direction') runEngine();
+    if (pages[idx] === 'source') updateSourceLens();
+  });
+});
+</script>
+</body>
+</html>
